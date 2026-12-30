@@ -1,18 +1,18 @@
 {
   "version": 2,
   "functions": {
-    "index.php": { "runtime": "vercel-php@0.7.2" },
-    "api/*.php": { "runtime": "vercel-php@0.7.2" },
-    "experience/index.php": { "runtime": "vercel-php@0.7.2" },
-    "achievements/index.php": { "runtime": "vercel-php@0.7.2" },
-    "fernova/index.php": { "runtime": "vercel-php@0.7.2" },
-    "fernova/download.php": { "runtime": "vercel-php@0.7.2" },
-    "fernova/api/*.php": { "runtime": "vercel-php@0.7.2" }
+    "api/*.php": { "runtime": "vercel-php@0.7.2" }
   },
   "routes": [
-    { "src": "/fernova/?$", "dest": "/fernova/index.php" },
-    { "src": "/experience/?$", "dest": "/experience/index.php" },
-    { "src": "/achievements/?$", "dest": "/achievements/index.php" },
-    { "src": "/$", "dest": "/index.php" }
+    { "src": "^/fernova$", "status": 308, "headers": { "Location": "/fernova/" } },
+    { "src": "^/experience$", "status": 308, "headers": { "Location": "/experience/" } },
+    { "src": "^/achievements$", "status": 308, "headers": { "Location": "/achievements/" } },
+    { "src": "^/fernova/api/store_api\\.php$", "dest": "/api/router.php?target=fernova/api/store_api.php" },
+    { "src": "^/fernova/download\\.php$", "dest": "/api/router.php?target=fernova/download.php" },
+    { "src": "^/fernova(/index\\.php)?/$", "dest": "/api/router.php?target=fernova/index.php" },
+    { "src": "^/experience(/index\\.php)?/$", "dest": "/api/router.php?target=experience/index.php" },
+    { "src": "^/achievements(/index\\.php)?/$", "dest": "/api/router.php?target=achievements/index.php" },
+    { "src": "^/(index\\.php)?$", "dest": "/api/router.php?target=index.php" },
+    { "handle": "filesystem" }
   ]
 }
