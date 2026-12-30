@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "functions": {
+    "index.php": { "runtime": "vercel-php@0.7.2" },
+    "api/*.php": { "runtime": "vercel-php@0.7.2" },
+    "experience/index.php": { "runtime": "vercel-php@0.7.2" },
+    "achievements/index.php": { "runtime": "vercel-php@0.7.2" },
+    "fernova/index.php": { "runtime": "vercel-php@0.7.2" },
+    "fernova/download.php": { "runtime": "vercel-php@0.7.2" },
+    "fernova/api/*.php": { "runtime": "vercel-php@0.7.2" }
+  },
+  "routes": [
+    { "src": "/fernova/?$", "dest": "/fernova/index.php" },
+    { "src": "/experience/?$", "dest": "/experience/index.php" },
+    { "src": "/achievements/?$", "dest": "/achievements/index.php" },
+    { "src": "/$", "dest": "/index.php" }
+  ]
+}
