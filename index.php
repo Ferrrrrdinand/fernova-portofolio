@@ -304,24 +304,49 @@ require_once __DIR__ . '/includes/header.php';
             <span class="panel-id">SQUAD_UPLINK_NODES</span>
             <span class="status-tag">ONLINE</span>
           </div>
-          <div class="node-list node-list-grid">
+          <div class="node-icon-grid">
             <?php foreach ($socials as $soc): ?>
-              <a href="<?= htmlspecialchars($soc['url']) ?>" target="_blank" rel="noopener noreferrer" class="node-item">
-                <span class="node-code">[<?= htmlspecialchars($soc['code']) ?>]</span>
-                <div class="node-info">
-                  <strong><?= htmlspecialchars($soc['name']) ?></strong>
-                  <span><?= htmlspecialchars($soc['handle']) ?></span>
-                </div>
-                <span class="node-ping"><?= htmlspecialchars($soc['ping']) ?> ↗</span>
+              <a
+                href="<?= htmlspecialchars($soc['url']) ?>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="node-icon-tile"
+                title="<?= htmlspecialchars($soc['name'] . ' — ' . $soc['handle']) ?>"
+                aria-label="<?= htmlspecialchars($soc['name']) ?>"
+              >
+                <?php switch ($soc['code']):
+                  case 'WA': ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M9.5 8.8c.3-.6.7-.6 1-.6h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.6l-.5.6c.4.8 1.1 1.5 1.9 1.9l.6-.5c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3 0 .7-.6 1-.6.3-1.9.4-3.6-.4-1.8-.8-3.3-2.3-4.1-4.1-.8-1.7-.7-3-.4-3.6z"/></svg>
+                  <?php break; case 'LN': ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.2.9c-.1.3-.3 1.1 1 .6 1.3-.5 6.9-4.1 9.4-7 1.8-2 2.7-3.9 2.7-3.9C22 6.6 17.5 3 12 3z"/><path d="M7.5 9.5v3h1.8M11 9.5v3M13.2 12.5v-3l2.2 3v-3M17.8 9.5H16.5v3h1.3"/></svg>
+                  <?php break; case 'IN': ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8.01"/><path d="M12 16v-5m0 2.5a2.5 2.5 0 0 1 5 0V16"/></svg>
+                  <?php break; case 'IG': ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                  <?php break; case 'TT': ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                  <?php break; case 'FB': ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  <?php break; case 'GH': ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+                  <?php break; case 'YT': ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>
+                  <?php break; default: ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.5A12 12 0 0 1 15 7.5l1-1.5a15 15 0 0 1 4.5 2.5C21.5 12 21.5 16 20 18.5a14 14 0 0 1-4.5 1.5l-1-1.5a11 11 0 0 1-5 0l-1 1.5A14 14 0 0 1 4 18.5C2.5 16 2.5 12 3.5 8.5A15 15 0 0 1 8 6l1 1.5z"/><circle cx="9.5" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <?php endswitch; ?>
               </a>
             <?php endforeach; ?>
-            <button type="button" class="node-item copy-email-btn node-full" id="copyEmailBtn">
-              <span class="node-code">[EM]</span>
-              <div class="node-info">
-                <strong>DIRECT_EMAIL</strong>
-                <span id="emailText"><?= htmlspecialchars($player['email']) ?></span>
-              </div>
-              <span class="node-ping" id="copyStatus">COPY</span>
+
+            <button
+              type="button"
+              class="node-icon-tile copy-email-btn"
+              id="copyEmailBtn"
+              title="Copy Email: <?= htmlspecialchars($player['email']) ?>"
+              aria-label="Copy Email"
+            >
+              <span id="emailText" class="sr-only"><?= htmlspecialchars($player['email']) ?></span>
+              <span id="copyStatus" class="sr-only">COPY</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,7 12,13 21,7"/></svg>
             </button>
           </div>
 
