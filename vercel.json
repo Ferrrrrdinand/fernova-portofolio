@@ -1,18 +1,13 @@
 {
   "version": 2,
-  "functions": {
-    "api/*.php": { "runtime": "vercel-php@0.9.0" }
-  },
-  "routes": [
-    { "src": "^/fernova$", "status": 308, "headers": { "Location": "/fernova/" } },
-    { "src": "^/experience$", "status": 308, "headers": { "Location": "/experience/" } },
-    { "src": "^/achievements$", "status": 308, "headers": { "Location": "/achievements/" } },
-    { "src": "^/fernova/api/store_api\\.php$", "dest": "/api/router.php?target=fernova/api/store_api.php" },
-    { "src": "^/fernova/download\\.php$", "dest": "/api/router.php?target=fernova/download.php" },
-    { "src": "^/fernova(/index\\.php)?/$", "dest": "/api/router.php?target=fernova/index.php" },
-    { "src": "^/experience(/index\\.php)?/$", "dest": "/api/router.php?target=experience/index.php" },
-    { "src": "^/achievements(/index\\.php)?/$", "dest": "/api/router.php?target=achievements/index.php" },
-    { "src": "^/(index\\.php)?$", "dest": "/api/router.php?target=index.php" },
-    { "handle": "filesystem" }
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/comms.php", "destination": "/api/comms" },
+    { "source": "/fernova/api/store_api.php", "destination": "/api/store_api" },
+    { "source": "/fernova/download.php", "destination": "/api/download" },
+    { "source": "/index.php", "destination": "/" },
+    { "source": "/experience/index.php", "destination": "/experience/" },
+    { "source": "/achievements/index.php", "destination": "/achievements/" },
+    { "source": "/fernova/index.php", "destination": "/fernova/" }
   ]
 }

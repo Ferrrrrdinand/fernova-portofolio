@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPERIENCE_GALLERY // FERDINAND_W_HUD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 29,9 29,23 16,30 3,23 3,9' fill='%23050811' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2300f0ff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <style>
+    .exp-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .exp-gallery-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .exp-gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 22px var(--accent-dim);
+    }
+    /* Tucked / Stacked Photo Deck */
+    .photo-stack-wrap {
+      position: relative;
+      padding: 6px 6px 0 0;
+    }
+    .photo-stack-wrap.has-stack::before,
+    .photo-stack-wrap.has-stack::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--border-color);
+      background: rgba(10, 17, 34, 0.9);
+      pointer-events: none;
+    }
+    .photo-stack-wrap.has-stack::before {
+      transform: translate(6px, -6px);
+      opacity: 0.55;
+      z-index: 0;
+    }
+    .photo-stack-wrap.has-stack::after {
+      transform: translate(3px, -3px);
+      opacity: 0.8;
+      z-index: 1;
+    }
+    .stack-main-frame {
+      position: relative;
+      z-index: 2;
+      aspect-ratio: 16 / 10;
+      cursor: pointer;
+    }
+    .stack-counter {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      background: rgba(5, 8, 17, 0.86);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+    }
+    .stack-controls {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 3;
+      display: flex;
+      gap: 0.35rem;
+    }
+    .stack-nav-btn {
+      background: rgba(5, 8, 17, 0.88);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      width: 28px;
+      height: 26px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .stack-nav-btn:hover {
+      background: var(--accent);
+      color: #050811;
+    }
+    .exp-gallery-card h3 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+    .exp-gallery-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .exp-file-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+    .lightbox-img {
+      width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      border: 1px solid var(--border-color);
+      background: #03060e;
+      margin-bottom: 0.75rem;
+    }
+    .lb-thumbs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-top: 0.65rem;
+    }
+    .lb-thumb {
+      width: 64px;
+      height: 44px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      opacity: 0.55;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .lb-thumb.active,
+    .lb-thumb:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body data-theme="cyan">
+  <div class="hud-scanlines" aria-hidden="true"></div>
+  <div class="hud-grid-bg" aria-hidden="true"></div>
+
+  <header class="hud-topbar">
+    <div class="hud-topbar-left">
+      <div class="player-badge">
+        <span class="pulse-dot"></span>
+        <span class="player-tag">ARCHIVE // <strong>EXPERIENCE_LOG</strong></span>
+        <span class="lvl-pill">8 DECKS &bull; 18 PHOTOS</span>
+      </div>
+    </div>
+
+    <nav class="hud-nav" aria-label="Experience Navigation">
+      <a href="../index.php#experience" class="nav-link">[ &lt;- BACK_TO_PORTFOLIO ]</a>
+      <a href="../fernova/" class="nav-link nav-fernova">[ FERNOVA ↗ ]</a>
+    </nav>
+
+    <div class="hud-topbar-right">
+      <div class="theme-switcher" role="group" aria-label="HUD Color Mode">
+        <button class="theme-btn active" data-set-theme="cyan">CYBER</button>
+        <button class="theme-btn" data-set-theme="magenta">NEON</button>
+        <button class="theme-btn" data-set-theme="matrix">MATRIX</button>
+      </div>
+      <div class="hud-clock" id="hudClock">04:39:30</div>
+    </div>
+  </header>
+
+  <main class="hud-container">
+    <section class="hud-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">[ /experience ] // GROUPED_VISUAL_ARCHIVE</span>
+          <h2>EXPERIENCE PHOTO DECKS</h2>
+        </div>
+        <span class="status-tag">18 PHOTOS IN 8 CARDS</span>
+      </div>
+
+      <div class="exp-gallery-grid">
+                            <article class="hud-panel exp-gallery-card" data-group-idx="0" data-photos="[{&quot;file&quot;:&quot;studio-shoot-monochrome-portrait.jpg&quot;,&quot;caption&quot;:&quot;Behind-the-scenes monochrome portrait during the studio session.&quot;},{&quot;file&quot;:&quot;studio-shoot-lighting-setup.jpg&quot;,&quot;caption&quot;:&quot;Testing camera angles and studio backdrop lighting.&quot;},{&quot;file&quot;:&quot;studio-shoot-take-01.jpg&quot;,&quot;caption&quot;:&quot;Directing and capturing visual assets \u2014 Take 01.&quot;},{&quot;file&quot;:&quot;studio-shoot-take-02.jpg&quot;,&quot;caption&quot;:&quot;Refining composition and framing \u2014 Take 02.&quot;},{&quot;file&quot;:&quot;studio-shoot-visual-check.jpg&quot;,&quot;caption&quot;:&quot;Reviewing captured frames and lighting balance on set.&quot;},{&quot;file&quot;:&quot;studio-shoot-final-frame.jpg&quot;,&quot;caption&quot;:&quot;Wrapping up the studio shoot with final visual frames.&quot;},{&quot;file&quot;:&quot;studio-shoot-post-review.jpg&quot;,&quot;caption&quot;:&quot;Inspecting raw photo results and selecting deliverables.&quot;}]">
+            <div class="panel-header">
+              <span class="panel-id">EXP-01</span>
+              <span class="status-tag">STACK: 7 PHOTOS</span>
+            </div>
+
+            <div class="photo-stack-wrap has-stack">
+              <div class="hud-photo-frame stack-main-frame">
+                <img src="studio-shoot-monochrome-portrait.jpg" alt="Creative Studio Photography Session" loading="lazy" />
+                                  <span class="stack-counter">1 / 7</span>
+                  <div class="stack-controls">
+                    <button type="button" class="stack-nav-btn stack-prev" aria-label="Previous photo">&lt;</button>
+                    <button type="button" class="stack-nav-btn stack-next" aria-label="Next photo">&gt;</button>
+                  </div>
+                              </div>
+            </div>
+
+            <div>
+              <h3>Creative Studio Photography Session</h3>
+              <p class="card-caption">Behind-the-scenes monochrome portrait during the studio session.</p>
+              <div class="exp-file-tag">studio-shoot-monochrome-portrait.jpg</div>
+            </div>
+          </article>
+                            <article class="hud-panel exp-gallery-card" data-group-idx="1" data-photos="[{&quot;file&quot;:&quot;formal-event-program-host.jpg&quot;,&quot;caption&quot;:&quot;Event Organizer on duty \u2014 managing rundown and formal program flow.&quot;},{&quot;file&quot;:&quot;formal-event-evening-session.jpg&quot;,&quot;caption&quot;:&quot;Evening session coordination during the formal event program.&quot;}]">
+            <div class="panel-header">
+              <span class="panel-id">EXP-02</span>
+              <span class="status-tag">STACK: 2 PHOTOS</span>
+            </div>
+
+            <div class="photo-stack-wrap has-stack">
+              <div class="hud-photo-frame stack-main-frame">
+                <img src="formal-event-program-host.jpg" alt="Event Organizer" loading="lazy" />
+                                  <span class="stack-counter">1 / 2</span>
+                  <div class="stack-controls">
+                    <button type="button" class="stack-nav-btn stack-prev" aria-label="Previous photo">&lt;</button>
+                    <button type="button" class="stack-nav-btn stack-next" aria-label="Next photo">&gt;</button>
+                  </div>
+                              </div>
+            </div>
+
+            <div>
+              <h3>Event Organizer</h3>
+              <p class="card-caption">Event Organizer on duty — managing rundown and formal program flow.</p>
+              <div class="exp-file-tag">formal-event-program-host.jpg</div>
+            </div>
+          </article>
+                            <article class="hud-panel exp-gallery-card" data-group-idx="2" data-photos="[{&quot;file&quot;:&quot;informatics-field-coordinator.jpg&quot;,&quot;caption&quot;:&quot;Leading outdoor coordination on campus with a megaphone.&quot;},{&quot;file&quot;:&quot;informatics-committee-team.jpg&quot;,&quot;caption&quot;:&quot;Break and camaraderie with fellow Informatics committee members.&quot;}]">
+            <div class="panel-header">
+              <span class="panel-id">EXP-03</span>
+              <span class="status-tag">STACK: 2 PHOTOS</span>
+            </div>
+
+            <div class="photo-stack-wrap has-stack">
+              <div class="hud-photo-frame stack-main-frame">
+                <img src="informatics-field-coordinator.jpg" alt="Informatics Campus Event Committee" loading="lazy" />
+                                  <span class="stack-counter">1 / 2</span>
+                  <div class="stack-controls">
+                    <button type="button" class="stack-nav-btn stack-prev" aria-label="Previous photo">&lt;</button>
+                    <button type="button" class="stack-nav-btn stack-next" aria-label="Next photo">&gt;</button>
+                  </div>
+                              </div>
+            </div>
+
+            <div>
+              <h3>Informatics Campus Event Committee</h3>
+              <p class="card-caption">Leading outdoor coordination on campus with a megaphone.</p>
+              <div class="exp-file-tag">informatics-field-coordinator.jpg</div>
+            </div>
+          </article>
+                            <article class="hud-panel exp-gallery-card" data-group-idx="3" data-photos="[{&quot;file&quot;:&quot;event-props-technical-prep.jpg&quot;,&quot;caption&quot;:&quot;Hands-on assembly and preparation of stage props.&quot;},{&quot;file&quot;:&quot;event-logistics-setup.jpg&quot;,&quot;caption&quot;:&quot;Preparing materials and technical logistics ahead of the event.&quot;},{&quot;file&quot;:&quot;event-onsite-execution.jpg&quot;,&quot;caption&quot;:&quot;Coordinating equipment and crew readiness on site.&quot;}]">
+            <div class="panel-header">
+              <span class="panel-id">EXP-04</span>
+              <span class="status-tag">STACK: 3 PHOTOS</span>
+            </div>
+
+            <div class="photo-stack-wrap has-stack">
+              <div class="hud-photo-frame stack-main-frame">
+                <img src="event-props-technical-prep.jpg" alt="Event Props &amp; Technical Execution" loading="lazy" />
+                                  <span class="stack-counter">1 / 3</span>
+                  <div class="stack-controls">
+                    <button type="button" class="stack-nav-btn stack-prev" aria-label="Previous photo">&lt;</button>
+                    <button type="button" class="stack-nav-btn stack-next" aria-label="Next photo">&gt;</button>
+                  </div>
+                              </div>
+            </div>
+
+            <div>
+              <h3>Event Props &amp; Technical Execution</h3>
+              <p class="card-caption">Hands-on assembly and preparation of stage props.</p>
+              <div class="exp-file-tag">event-props-technical-prep.jpg</div>
+            </div>
+          </article>
+                            <article class="hud-panel exp-gallery-card" data-group-idx="4" data-photos="[{&quot;file&quot;:&quot;short-film-screening-review.jpg&quot;,&quot;caption&quot;:&quot;Student short film screening and creative review session.&quot;}]">
+            <div class="panel-header">
+              <span class="panel-id">EXP-05</span>
+              <span class="status-tag">SINGLE</span>
+            </div>
+
+            <div class="photo-stack-wrap ">
+              <div class="hud-photo-frame stack-main-frame">
+                <img src="short-film-screening-review.jpg" alt="Short Film Screening &amp; Review" loading="lazy" />
+                              </div>
+            </div>
+
+            <div>
+              <h3>Short Film Screening &amp; Review</h3>
+              <p class="card-caption">Student short film screening and creative review session.</p>
+              <div class="exp-file-tag">short-film-screening-review.jpg</div>
+            </div>
+          </article>
+                            <article class="hud-panel exp-gallery-card" data-group-idx="5" data-photos="[{&quot;file&quot;:&quot;field-technical-operations.jpg&quot;,&quot;caption&quot;:&quot;IT &amp; Networking Technician on duty \u2014 on-site hardware, network installation, and field inspection.&quot;}]">
+            <div class="panel-header">
+              <span class="panel-id">EXP-06</span>
+              <span class="status-tag">SINGLE</span>
+            </div>
+
+            <div class="photo-stack-wrap ">
+              <div class="hud-photo-frame stack-main-frame">
+                <img src="field-technical-operations.jpg" alt="IT &amp; Networking Technician" loading="lazy" />
+                              </div>
+            </div>
+
+            <div>
+              <h3>IT &amp; Networking Technician</h3>
+              <p class="card-caption">IT &amp; Networking Technician on duty — on-site hardware, network installation, and field inspection.</p>
+              <div class="exp-file-tag">field-technical-operations.jpg</div>
+            </div>
+          </article>
+                            <article class="hud-panel exp-gallery-card" data-group-idx="6" data-photos="[{&quot;file&quot;:&quot;high-school-osis-creative-era.jpg&quot;,&quot;caption&quot;:&quot;Creative media and OSIS involvement at SMA St. Petra Surabaya.&quot;}]">
+            <div class="panel-header">
+              <span class="panel-id">EXP-07</span>
+              <span class="status-tag">SINGLE</span>
+            </div>
+
+            <div class="photo-stack-wrap ">
+              <div class="hud-photo-frame stack-main-frame">
+                <img src="high-school-osis-creative-era.jpg" alt="High School Creative &amp; OSIS Era" loading="lazy" />
+                              </div>
+            </div>
+
+            <div>
+              <h3>High School Creative &amp; OSIS Era</h3>
+              <p class="card-caption">Creative media and OSIS involvement at SMA St. Petra Surabaya.</p>
+              <div class="exp-file-tag">high-school-osis-creative-era.jpg</div>
+            </div>
+          </article>
+                            <article class="hud-panel exp-gallery-card" data-group-idx="7" data-photos="[{&quot;file&quot;:&quot;team-coordination-snapshot.jpg&quot;,&quot;caption&quot;:&quot;Team briefing and project alignment moment.&quot;}]">
+            <div class="panel-header">
+              <span class="panel-id">EXP-08</span>
+              <span class="status-tag">SINGLE</span>
+            </div>
+
+            <div class="photo-stack-wrap ">
+              <div class="hud-photo-frame stack-main-frame">
+                <img src="team-coordination-snapshot.jpg" alt="Team Coordination Snapshot" loading="lazy" />
+                              </div>
+            </div>
+
+            <div>
+              <h3>Team Coordination Snapshot</h3>
+              <p class="card-caption">Team briefing and project alignment moment.</p>
+              <div class="exp-file-tag">team-coordination-snapshot.jpg</div>
+            </div>
+          </article>
+              </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal with Tucked Photo Strip -->
+  <div class="hud-modal" id="photoModal" aria-hidden="true" role="dialog" aria-labelledby="lbTitle">
+    <div class="hud-modal-backdrop" id="lbBackdrop"></div>
+    <div class="hud-panel hud-modal-content" style="max-width: 780px;">
+      <div class="panel-header">
+        <span class="panel-id" id="lbCode">PHOTO_VIEWER</span>
+        <button type="button" class="modal-close" id="lbClose">[ X ]</button>
+      </div>
+      <img id="lbImg" class="lightbox-img" src="" alt="" />
+      <h3 id="lbTitle" style="font-family: var(--font-display); margin-bottom: 0.25rem;"></h3>
+      <p id="lbDesc" style="color: var(--text-muted);"></p>
+      <div class="exp-file-tag" id="lbFile" style="margin-top: 0.25rem;"></div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+  </div>
+
+  <footer class="hud-footer">
+    <span>ARCHIVE // PHP 8.2.12 EXPERIENCE_MODULE</span>
+    <span>© 2026 FERDINAND_W // ALL_RIGHTS_RESERVED</span>
+  </footer>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    const photoModal = document.getElementById('photoModal');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbFile = document.getElementById('lbFile');
+    const lbCode = document.getElementById('lbCode');
+    const lbThumbs = document.getElementById('lbThumbs');
+
+    document.querySelectorAll('.exp-gallery-card').forEach((card) => {
+      const photos = JSON.parse(card.dataset.photos || '[]');
+      let curIdx = 0;
+
+      const imgEl = card.querySelector('.stack-main-frame img');
+      const counterEl = card.querySelector('.stack-counter');
+      const captionEl = card.querySelector('.card-caption');
+      const fileEl = card.querySelector('.exp-file-tag');
+
+      function showCardPhoto(idx) {
+        curIdx = (idx + photos.length) % photos.length;
+        const item = photos[curIdx];
+        imgEl.src = item.file;
+        if (counterEl) counterEl.textContent = `${curIdx + 1} / ${photos.length}`;
+        if (captionEl) captionEl.textContent = item.caption;
+        if (fileEl) fileEl.textContent = item.file;
+      }
+
+      card.querySelector('.stack-prev')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showCardPhoto(curIdx - 1);
+      });
+      card.querySelector('.stack-next')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showCardPhoto(curIdx + 1);
+      });
+
+      card.querySelector('.stack-main-frame')?.addEventListener('click', () => {
+        const title = card.querySelector('h3').textContent;
+        const code = card.querySelector('.panel-id').textContent;
+        openLightbox(code, title, photos, curIdx);
+      });
+    });
+
+    function openLightbox(code, title, photos, startIdx) {
+      lbCode.textContent = `${code} // ${photos.length} PHOTO(S)`;
+      lbTitle.textContent = title;
+
+      function setActive(i) {
+        const item = photos[i];
+        lbImg.src = item.file;
+        lbImg.alt = title;
+        lbDesc.textContent = item.caption;
+        lbFile.textContent = item.file;
+        lbThumbs.querySelectorAll('.lb-thumb').forEach((t, ti) => {
+          t.classList.toggle('active', ti === i);
+        });
+      }
+
+      lbThumbs.innerHTML = photos.length > 1
+        ? photos.map((p, i) => `<img src="${p.file}" class="lb-thumb${i === startIdx ? ' active' : ''}" data-i="${i}" alt="" />`).join('')
+        : '';
+
+      lbThumbs.querySelectorAll('.lb-thumb').forEach((t) => {
+        t.addEventListener('click', () => setActive(Number(t.dataset.i)));
+      });
+
+      setActive(startIdx);
+      photoModal.classList.add('open');
+      photoModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLb() {
+      if (document.activeElement instanceof HTMLElement && photoModal.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      photoModal.classList.remove('open');
+      photoModal.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('lbClose')?.addEventListener('click', closeLb);
+    document.getElementById('lbBackdrop')?.addEventListener('click', closeLb);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+  </script>
+</body>
+</html>
