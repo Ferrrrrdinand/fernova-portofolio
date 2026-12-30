@@ -2,9 +2,9 @@
   "version": 2,
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/comms.php", "destination": "/api/comms" },
-    { "source": "/fernova/api/store_api.php", "destination": "/api/store_api" },
-    { "source": "/fernova/download.php", "destination": "/api/download" },
+    { "source": "/api/comms.php", "destination": "/api/v_comms" },
+    { "source": "/fernova/api/store_api.php", "destination": "/api/v_store_api" },
+    { "source": "/fernova/download.php", "destination": "/api/v_download" },
     { "source": "/index.php", "destination": "/" },
     { "source": "/experience/index.php", "destination": "/experience/" },
     { "source": "/achievements/index.php", "destination": "/achievements/" },
