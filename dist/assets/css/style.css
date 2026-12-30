@@ -1063,6 +1063,34 @@ body {
   margin-bottom: 1.25rem;
 }
 
+.node-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.node-full {
+  grid-column: 1 / -1;
+}
+
+.node-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.node-info span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .node-list-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .node-item {
   display: flex;
   align-items: center;

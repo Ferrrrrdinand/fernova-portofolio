@@ -304,27 +304,21 @@ require_once __DIR__ . '/includes/header.php';
             <span class="panel-id">SQUAD_UPLINK_NODES</span>
             <span class="status-tag">ONLINE</span>
           </div>
-          <div class="node-list">
-            <a href="<?= htmlspecialchars($player['github']) ?>" target="_blank" rel="noopener noreferrer" class="node-item">
-              <span class="node-code">[GH]</span>
-              <div>
-                <strong>GITHUB_ARCHIVE</strong>
-                <span>github.com/ferdinand-widjaja</span>
-              </div>
-              <span class="node-ping">11ms ↗</span>
-            </a>
-            <a href="<?= htmlspecialchars($player['linkedin']) ?>" target="_blank" rel="noopener noreferrer" class="node-item">
-              <span class="node-code">[IN]</span>
-              <div>
-                <strong>LINKEDIN_RELAY</strong>
-                <span>linkedin.com/in/ferdinand-widjaja</span>
-              </div>
-              <span class="node-ping">16ms ↗</span>
-            </a>
-            <button type="button" class="node-item copy-email-btn" id="copyEmailBtn">
+          <div class="node-list node-list-grid">
+            <?php foreach ($socials as $soc): ?>
+              <a href="<?= htmlspecialchars($soc['url']) ?>" target="_blank" rel="noopener noreferrer" class="node-item">
+                <span class="node-code">[<?= htmlspecialchars($soc['code']) ?>]</span>
+                <div class="node-info">
+                  <strong><?= htmlspecialchars($soc['name']) ?></strong>
+                  <span><?= htmlspecialchars($soc['handle']) ?></span>
+                </div>
+                <span class="node-ping"><?= htmlspecialchars($soc['ping']) ?> ↗</span>
+              </a>
+            <?php endforeach; ?>
+            <button type="button" class="node-item copy-email-btn node-full" id="copyEmailBtn">
               <span class="node-code">[EM]</span>
-              <div>
-                <strong>DIRECT_FREQUENCY</strong>
+              <div class="node-info">
+                <strong>DIRECT_EMAIL</strong>
                 <span id="emailText"><?= htmlspecialchars($player['email']) ?></span>
               </div>
               <span class="node-ping" id="copyStatus">COPY</span>

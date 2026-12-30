@@ -21,8 +21,20 @@ $player = [
     'lon' => '106.8456',
     'ping' => '12ms',
     'email' => 'ferdinand.widjaja@example.com',
-    'github' => 'https://github.com',
-    'linkedin' => 'https://linkedin.com',
+    'github' => 'https://github.com/Ferrrrrdinand',
+    'linkedin' => 'https://linkedin.com/in/ferdinand-widjaja',
+];
+
+$socials = [
+    ['code' => 'WA', 'name' => 'WHATSAPP', 'handle' => '+62 812-3456-7890', 'url' => 'https://wa.me/6281234567890', 'ping' => '8ms'],
+    ['code' => 'LN', 'name' => 'LINE', 'handle' => '@ferdinand_w', 'url' => 'https://line.me/ti/p/~ferdinand_w', 'ping' => '10ms'],
+    ['code' => 'IN', 'name' => 'LINKEDIN', 'handle' => 'in/ferdinand-widjaja', 'url' => 'https://linkedin.com/in/ferdinand-widjaja', 'ping' => '14ms'],
+    ['code' => 'IG', 'name' => 'INSTAGRAM', 'handle' => '@ferdinand.widjaja', 'url' => 'https://instagram.com/ferdinand.widjaja', 'ping' => '12ms'],
+    ['code' => 'TT', 'name' => 'TIKTOK', 'handle' => '@ferdinand.widjaja', 'url' => 'https://tiktok.com/@ferdinand.widjaja', 'ping' => '15ms'],
+    ['code' => 'FB', 'name' => 'FACEBOOK', 'handle' => 'ferdinand.widjaja', 'url' => 'https://facebook.com/ferdinand.widjaja', 'ping' => '16ms'],
+    ['code' => 'GH', 'name' => 'GITHUB', 'handle' => 'github.com/Ferrrrrdinand', 'url' => 'https://github.com/Ferrrrrdinand', 'ping' => '11ms'],
+    ['code' => 'YT', 'name' => 'YOUTUBE', 'handle' => '@ferdinand_w', 'url' => 'https://youtube.com/@ferdinand_w', 'ping' => '18ms'],
+    ['code' => 'DC', 'name' => 'DISCORD', 'handle' => 'ferdinand_w', 'url' => 'https://discord.com', 'ping' => '9ms'],
 ];
 
 $goals = [
