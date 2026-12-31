@@ -137,23 +137,25 @@ require_once __DIR__ . '/data/store.php';
               <div class="thumb-anim thumb-<?= htmlspecialchars(strtolower($prod['id'])) ?>" aria-hidden="true">
                 <?php if ($prod['id'] === 'FN-TPL-02'): ?>
                   <div class="mini-invite">
+                    <span class="mi-spark s1">✦</span>
+                    <span class="mi-spark s2">✦</span>
                     <div class="mi-title"></div>
-                    <div class="mi-cd"><span></span><span></span><span></span></div>
-                    <div class="mi-btn"></div>
+                    <div class="mi-cd"><span>20</span><span>06</span><span>27</span></div>
+                    <div class="mi-btn">RSVP</div>
                   </div>
                 <?php elseif ($prod['id'] === 'FN-TPL-01'): ?>
                   <div class="mini-shop">
                     <div class="ms-cards"><span></span><span></span><span></span></div>
-                    <div class="ms-wa">WA ORDER</div>
+                    <div class="ms-wa"><i class="wa-dot"></i> WA ORDER</div>
                   </div>
                 <?php elseif ($prod['id'] === 'FN-TPL-03'): ?>
                   <div class="mini-agency">
-                    <div class="ma-hero"></div>
+                    <div class="ma-hero"><span></span></div>
                     <div class="ma-cols"><span></span><span></span><span></span></div>
                   </div>
                 <?php elseif ($prod['id'] === 'FN-MOD-01'): ?>
                   <div class="mini-dock-scene">
-                    <div class="md-win"></div>
+                    <div class="md-win"><span class="md-cursor"></span></div>
                     <div class="md-dock"><i></i><i></i><i></i><i></i></div>
                   </div>
                 <?php elseif ($prod['id'] === 'FN-MOD-02'): ?>
@@ -163,21 +165,25 @@ require_once __DIR__ . '/data/store.php';
                   </div>
                 <?php elseif ($prod['id'] === 'FN-MOD-03'): ?>
                   <div class="mini-mega-scene">
-                    <div class="mm-bar"><span></span><span></span></div>
+                    <div class="mm-bar"><span></span><span></span><span></span></div>
                     <div class="mm-drop"><i></i><i></i><i></i></div>
                   </div>
                 <?php elseif ($prod['id'] === 'FN-MOD-04'): ?>
                   <div class="mini-cmd-scene">
                     <div class="mc-box">
-                      <div class="mc-input">Ctrl+K</div>
-                      <div class="mc-row"></div>
-                      <div class="mc-row active"></div>
+                      <div class="mc-input">Ctrl+K <span class="mc-caret">|</span></div>
+                      <div class="mc-list">
+                        <div class="mc-row"></div>
+                        <div class="mc-row"></div>
+                        <div class="mc-selector"></div>
+                      </div>
                     </div>
                   </div>
                 <?php else: ?>
                   <div class="mini-bundle-scene">
-                    <div class="mb-card c1"></div>
-                    <div class="mb-card c2"></div>
+                    <div class="mb-orbit"></div>
+                    <div class="mb-card c1">TPL</div>
+                    <div class="mb-card c2">MOD</div>
                     <div class="mb-card c3">7-IN-1</div>
                   </div>
                 <?php endif; ?>
