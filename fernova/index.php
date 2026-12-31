@@ -143,9 +143,10 @@ $brandColors = [
               </div>
 
               <div class="product-actions">
-                <button type="button" class="fn-btn secondary inspect-product-btn" data-id="<?= htmlspecialchars($prod['id']) ?>">DETAILS</button>
+                <a href="<?= htmlspecialchars($prod['preview_url']) ?>" target="_blank" rel="noopener noreferrer" class="fn-btn secondary">LIVE DEMO</a>
                 <button type="button" class="fn-btn primary add-cart-btn" data-id="<?= htmlspecialchars($prod['id']) ?>">+ CART</button>
               </div>
+              <button type="button" class="fn-btn secondary inspect-product-btn" data-id="<?= htmlspecialchars($prod['id']) ?>" style="margin-top:0.5rem; width:100%; justify-content:center; padding:0.4rem;">SPECS &amp; FEATURES</button>
             </div>
           </article>
         <?php endforeach; ?>
@@ -187,7 +188,10 @@ $brandColors = [
           <span class="price-now" id="pmPrice">Rp 0</span>
           <span class="price-old" id="pmOldPrice">Rp 0</span>
         </div>
-        <button type="button" class="fn-btn primary" id="pmAddCartBtn">[ ADD_TO_CART ]</button>
+        <div style="display:flex; gap:0.5rem;">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="fn-btn secondary" id="pmPreviewLink">[ LIVE_DEMO ]</a>
+          <button type="button" class="fn-btn primary" id="pmAddCartBtn">[ ADD_TO_CART ]</button>
+        </div>
       </div>
     </div>
   </div>

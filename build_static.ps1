@@ -27,5 +27,6 @@ Copy-Item -Recurse -Force "$root\assets" "$dist\assets"
 Copy-Item -Force "$root\experience\*.jpg" "$dist\experience\"
 Copy-Item -Force "$root\achievements\*.jpg" "$dist\achievements\"
 Copy-Item -Force "$root\fernova\brand.css", "$root\fernova\store.js" "$dist\fernova\"
+Copy-Item -Recurse -Force "$root\fernova\catalog_items" "$dist\fernova\catalog_items"
 
 Write-Output "Built static dist/ from PHP successfully."

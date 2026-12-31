@@ -1,10 +1,11 @@
 const PRODUCTS = [
-  { id: 'FN-TPL-01', title: 'CyberHUD Portfolio Pro (PHP 8)', price: 149000, version: 'v2.4.0' },
-  { id: 'FN-MOD-01', title: 'PHP Secure Auth & Role Guard Module', price: 99000, version: 'v1.8.2' },
-  { id: 'FN-HUD-01', title: 'Neon Arena Game UI & Inventory Kit', price: 129000, version: 'v1.3.0' },
-  { id: 'FN-MOD-02', title: 'QRIS & Webhook Payment Bridge (PHP)', price: 179000, version: 'v2.1.0' },
-  { id: 'FN-UI-01', title: 'Fernova SaaS & Admin Dashboard UI Kit', price: 119000, version: 'v3.0.1' },
-  { id: 'FN-TPL-02', title: 'Esports Tournament & Clan Portal', price: 159000, version: 'v1.5.0' }
+  { id: 'FN-TPL-01', title: 'UMKM Culinary Storefront + WhatsApp Order', price: 149000, version: 'v1.0' },
+  { id: 'FN-TPL-02', title: 'Digital Wedding & Event Invitation + RSVP', price: 129000, version: 'v1.2' },
+  { id: 'FN-TPL-03', title: 'Agency & Business Company Profile', price: 159000, version: 'v1.1' },
+  { id: 'FN-MOD-01', title: 'Nav Module: Floating Bottom Glass Dock', price: 79000, version: 'v1.0' },
+  { id: 'FN-MOD-02', title: 'Nav Module: Collapsible Admin Sidebar', price: 89000, version: 'v1.4' },
+  { id: 'FN-MOD-03', title: 'Nav Module: Multi-Column Mega Menu', price: 95000, version: 'v1.1' },
+  { id: 'FN-MOD-04', title: 'Nav Module: Command Palette (Ctrl+K)', price: 99000, version: 'v1.0' }
 ];
 
 const VOUCHERS = {

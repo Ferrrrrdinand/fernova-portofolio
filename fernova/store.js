@@ -93,6 +93,8 @@ function openProductModal(pid) {
   document.getElementById('pmPrice').textContent = formatRp(prod.price);
   document.getElementById('pmOldPrice').textContent = formatRp(prod.original_price);
   document.getElementById('pmFeatures').innerHTML = prod.features.map((f) => `<li>${f}</li>`).join('');
+  const previewLink = document.getElementById('pmPreviewLink');
+  if (previewLink && prod.preview_url) previewLink.href = prod.preview_url;
   productModal.classList.add('open');
   productModal.setAttribute('aria-hidden', 'false');
 }

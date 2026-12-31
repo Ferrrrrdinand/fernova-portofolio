@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module: Collapsible Sidebar Navigation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; display: flex; min-height: 100vh; background: #f1f5f9; color: #0f172a; }
+    .sidebar { width: 250px; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; transition: width 0.22s ease; flex-shrink: 0; }
+    .sidebar.collapsed { width: 68px; }
+    .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .sidebar.collapsed .sb-brand,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .submenu { display: none; }
+    .toggle-btn { background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 0.35rem 0.55rem; border-radius: 6px; cursor: pointer; }
+    .sb-menu { padding: 0.75rem 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-btn { width: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; background: transparent; border: none; color: #cbd5e1; border-radius: 8px; cursor: pointer; text-align: left; font-size: 0.92rem; }
+    .nav-btn:hover, .nav-btn.active { background: #2563eb; color: #fff; }
+    .submenu { padding-left: 2.2rem; display: none; flex-direction: column; gap: 0.2rem; margin-top: 0.2rem; }
+    .submenu.open { display: flex; }
+    .submenu button { background: transparent; border: none; color: #94a3b8; text-align: left; padding: 0.35rem 0.5rem; cursor: pointer; font-size: 0.85rem; }
+    .submenu button:hover { color: #fff; }
+    main { flex: 1; padding: 2rem; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; max-width: 640px; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <strong class="sb-brand">ADMIN_PANEL</strong>
+      <button class="toggle-btn" id="toggleSidebar" title="Toggle Sidebar (Ctrl+B)">&#9776;</button>
+    </div>
+    <nav class="sb-menu" aria-label="Sidebar Navigation">
+      <button class="nav-btn active" data-page="Dashboard Overview">&#9635; <span class="nav-label">Dashboard</span></button>
+      <button class="nav-btn" id="productsToggle">&#9777; <span class="nav-label">Products &#9662;</span></button>
+      <div class="submenu open" id="productsSubmenu">
+        <button data-page="All Templates">Templates</button>
+        <button data-page="PHP Modules">PHP Modules</button>
+      </div>
+      <button class="nav-btn" data-page="Orders &amp; Invoices">&#9993; <span class="nav-label">Orders</span></button>
+      <button class="nav-btn" data-page="Account Settings">&#9881; <span class="nav-label">Settings</span></button>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="card">
+      <h1 id="pageHeading" style="font-size:1.4rem; margin-bottom:0.5rem;">Dashboard Overview</h1>
+      <p style="color:#475569;">Click the hamburger button (or press <strong>Ctrl+B</strong>) to collapse/expand the sidebar, and toggle the Products submenu.</p>
+    </div>
+  </main>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggle = () => sidebar.classList.toggle('collapsed');
+    document.getElementById('toggleSidebar').addEventListener('click', toggle);
+    document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key.toLowerCase() === 'b') { e.preventDefault(); toggle(); } });
+
+    document.getElementById('productsToggle').addEventListener('click', () => {
+      document.getElementById('productsSubmenu').classList.toggle('open');
+    });
+
+    document.querySelectorAll('[data-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+        if (btn.classList.contains('nav-btn')) btn.classList.add('active');
+        document.getElementById('pageHeading').textContent = btn.dataset.page;
+      });
+    });
+  </script>
+</body>
+</html>
