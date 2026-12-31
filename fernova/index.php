@@ -75,8 +75,27 @@ $brandColors = [
             <span class="flash-title">FLASH SALE</span>
             <span class="flash-timer" id="flashTimer">02:45:19</span>
           </div>
-          <p class="flash-sub">Up to 40% OFF on flagship PHP 8 modules &amp; CyberHUD templates. Instant download after checkout!</p>
-          <button type="button" class="fn-btn primary" id="filterFlashBtn">[ VIEW_FLASH_DEALS ]</button>
+          <p class="flash-sub">Modules from <strong>Rp 25.000</strong> &bull; Web Templates from <strong>Rp 99.000</strong>. Instant download after checkout!</p>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="fn-btn primary" id="filterFlashBtn">[ VIEW_FLASH_DEALS ]</button>
+            <a href="https://wa.me/6281234567890?text=Halo%20Fernova%2C%20saya%20mau%20tanya%20tentang%20template%20dan%20modul." target="_blank" rel="noopener noreferrer" class="fn-btn secondary">[ ASK_VIA_WHATSAPP ]</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-STEP INSTANT DELIVERY BAR -->
+      <div class="how-it-works">
+        <div class="hiw-step">
+          <span class="hiw-num">01</span>
+          <div><strong>Test Live Demo</strong><span>Preview every template &amp; module before buying.</span></div>
+        </div>
+        <div class="hiw-step">
+          <span class="hiw-num">02</span>
+          <div><strong>Pick License &amp; Pay</strong><span>Choose Personal or Commercial license via QRIS.</span></div>
+        </div>
+        <div class="hiw-step">
+          <span class="hiw-num">03</span>
+          <div><strong>Instant Download</strong><span>Get your package &amp; license key immediately.</span></div>
         </div>
       </div>
     </section>
@@ -153,6 +172,29 @@ $brandColors = [
       </div>
     </section>
 
+    <!-- BUYER FAQ & LICENSE GUIDE -->
+    <section class="fn-section" id="faq">
+      <div class="fn-section-head">
+        <span class="fn-section-code">FERNOVA // BUYER_GUIDE</span>
+        <h2>LICENSING &amp; FAQ</h2>
+      </div>
+      <div class="fn-grid-2">
+        <div class="fn-panel">
+          <h3 style="font-family:var(--font-display); font-size:1rem; margin-bottom:0.4rem;">Personal vs Commercial License</h3>
+          <p style="color:var(--fn-muted); font-size:0.92rem;">
+            <strong>Personal (1x):</strong> Use for 1 personal or learning project.<br />
+            <strong>Commercial (2x):</strong> Use for client projects and commercial websites (source code resale is not permitted).
+          </p>
+        </div>
+        <div class="fn-panel">
+          <h3 style="font-family:var(--font-display); font-size:1rem; margin-bottom:0.4rem;">Hosting &amp; Setup Support</h3>
+          <p style="color:var(--fn-muted); font-size:0.92rem;">
+            All templates and modules are lightweight and ready for standard cPanel shared hosting or Vercel/Node environments. Need setup help? Reach out via WhatsApp anytime.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- BRAND IDENTITY FOOTER SUMMARY (KEPT ISOLATED IN /fernova) -->
     <section class="fn-section" id="brand">
       <div class="fn-section-head">
@@ -183,6 +225,10 @@ $brandColors = [
       <h2 id="pmTitle">Product Title</h2>
       <p id="pmDesc" style="color: var(--fn-muted); margin: 0.65rem 0 1rem;"></p>
       <ul class="pm-features" id="pmFeatures"></ul>
+      <div class="license-picker" role="radiogroup" aria-label="License Tier">
+        <button type="button" class="lic-btn active" data-license="personal">Personal (1x Price)</button>
+        <button type="button" class="lic-btn" data-license="commercial">Commercial / Client (2x Price)</button>
+      </div>
       <div class="pm-footer">
         <div>
           <span class="price-now" id="pmPrice">Rp 0</span>

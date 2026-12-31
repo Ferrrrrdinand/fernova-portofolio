@@ -1,11 +1,12 @@
 const PRODUCTS = [
-  { id: 'FN-TPL-01', title: 'UMKM Culinary Storefront + WhatsApp Order', price: 149000, version: 'v1.0' },
-  { id: 'FN-TPL-02', title: 'Digital Wedding & Event Invitation + RSVP', price: 129000, version: 'v1.2' },
-  { id: 'FN-TPL-03', title: 'Agency & Business Company Profile', price: 159000, version: 'v1.1' },
-  { id: 'FN-MOD-01', title: 'Nav Module: Floating Bottom Glass Dock', price: 15000, version: 'v1.0' },
-  { id: 'FN-MOD-02', title: 'Nav Module: Collapsible Admin Sidebar', price: 15000, version: 'v1.4' },
-  { id: 'FN-MOD-03', title: 'Nav Module: Multi-Column Mega Menu', price: 15000, version: 'v1.1' },
-  { id: 'FN-MOD-04', title: 'Nav Module: Command Palette (Ctrl+K)', price: 15000, version: 'v1.0' }
+  { id: 'FN-TPL-02', title: 'Digital Wedding & Event Invitation + RSVP', price: 99000, version: 'v1.2' },
+  { id: 'FN-TPL-01', title: 'UMKM Culinary Storefront + WhatsApp Order', price: 129000, version: 'v1.0' },
+  { id: 'FN-TPL-03', title: 'Agency & Business Company Profile', price: 149000, version: 'v1.1' },
+  { id: 'FN-MOD-01', title: 'Nav Module: Floating Bottom Glass Dock', price: 25000, version: 'v1.0' },
+  { id: 'FN-MOD-02', title: 'Nav Module: Collapsible Admin Sidebar', price: 29000, version: 'v1.4' },
+  { id: 'FN-MOD-03', title: 'Nav Module: Multi-Column Mega Menu', price: 35000, version: 'v1.1' },
+  { id: 'FN-MOD-04', title: 'Nav Module: Command Palette (Ctrl+K)', price: 39000, version: 'v1.0' },
+  { id: 'FN-BND-01', title: 'FERNOVA Complete Starter Bundle (7-in-1)', price: 249000, version: 'v2026.1' }
 ];
 
 const VOUCHERS = {
@@ -30,13 +31,25 @@ function buildCartState(cartMap, voucherCode) {
   let subtotal = 0;
   let count = 0;
 
-  for (const [pid, qtyRaw] of Object.entries(cartMap || {})) {
+  for (const [key, entry] of Object.entries(cartMap || {})) {
+    const [pid, lic] = key.split('__');
     const prod = PRODUCTS.find((p) => p.id === pid);
     if (!prod) continue;
-    const qty = Math.max(1, Number(qtyRaw) || 1);
-    subtotal += prod.price * qty;
+    const license = lic === 'commercial' ? 'commercial' : 'personal';
+    const unitPrice = license === 'commercial' ? Math.round(prod.price * 2) : prod.price;
+    const qty = Math.max(1, Number(entry?.qty ?? entry) || 1);
+    subtotal += unitPrice * qty;
     count += qty;
-    items.push({ id: prod.id, title: prod.title, price: prod.price, qty, line_total: prod.price * qty, version: prod.version });
+    items.push({
+      key,
+      id: prod.id,
+      title: `${prod.title} (${license === 'commercial' ? 'Commercial' : 'Personal'})`,
+      license,
+      price: unitPrice,
+      qty,
+      line_total: unitPrice * qty,
+      version: prod.version
+    });
   }
 
   let discount = 0;
@@ -72,18 +85,20 @@ export default function handler(req, res) {
 
   if (action === 'add_to_cart') {
     const pid = String(body.product_id || '').trim();
+    const license = body.license === 'commercial' ? 'commercial' : 'personal';
     if (!PRODUCTS.find((p) => p.id === pid)) return saveAndSend({ ok: false, error: 'Product not found.' }, 404);
-    state.cart[pid] = (state.cart[pid] || 0) + 1;
+    const key = `${pid}__${license}`;
+    state.cart[key] = (Number(state.cart[key]) || 0) + 1;
     return saveAndSend({ ok: true, cart: buildCartState(state.cart, state.voucher) });
   }
 
   if (action === 'update_qty') {
-    const pid = String(body.product_id || '').trim();
+    const key = String(body.product_key || body.product_id || '').trim();
     const delta = Number(body.delta || 0);
-    if (state.cart[pid]) {
-      const next = state.cart[pid] + delta;
-      if (next <= 0) delete state.cart[pid];
-      else state.cart[pid] = next;
+    if (state.cart[key]) {
+      const next = Number(state.cart[key]) + delta;
+      if (next <= 0) delete state.cart[key];
+      else state.cart[key] = next;
     }
     return saveAndSend({ ok: true, cart: buildCartState(state.cart, state.voucher) });
   }

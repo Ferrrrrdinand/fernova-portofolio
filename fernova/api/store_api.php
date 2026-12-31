@@ -50,19 +50,25 @@ function buildCartState(array $products, array $vouchers): array
     $subtotal = 0;
     $count = 0;
 
-    foreach ($_SESSION['fn_cart'] as $pid => $qty) {
-        $prod = findProductById($products, (string)$pid);
+    foreach ($_SESSION['fn_cart'] as $key => $qty) {
+        $parts = explode('__', (string)$key);
+        $pid = $parts[0];
+        $license = ($parts[1] ?? 'personal') === 'commercial' ? 'commercial' : 'personal';
+        $prod = findProductById($products, $pid);
         if (!$prod) {
             continue;
         }
+        $unitPrice = $license === 'commercial' ? (int)round($prod['price'] * 2) : (int)$prod['price'];
         $qty = max(1, (int)$qty);
-        $lineTotal = $prod['price'] * $qty;
+        $lineTotal = $unitPrice * $qty;
         $subtotal += $lineTotal;
         $count += $qty;
         $items[] = [
+            'key' => $key,
             'id' => $prod['id'],
-            'title' => $prod['title'],
-            'price' => $prod['price'],
+            'title' => $prod['title'] . ($license === 'commercial' ? ' (Commercial)' : ' (Personal)'),
+            'license' => $license,
+            'price' => $unitPrice,
             'qty' => $qty,
             'line_total' => $lineTotal,
             'version' => $prod['version'],
@@ -104,26 +110,28 @@ if ($action === 'get_state') {
 
 if ($action === 'add_to_cart') {
     $pid = trim((string)($input['product_id'] ?? ''));
+    $license = ($input['license'] ?? 'personal') === 'commercial' ? 'commercial' : 'personal';
     $prod = findProductById($storeProducts, $pid);
     if (!$prod) {
         http_response_code(404);
         echo json_encode(['ok' => false, 'error' => 'Product not found.']);
         exit;
     }
-    $_SESSION['fn_cart'][$pid] = ($_SESSION['fn_cart'][$pid] ?? 0) + 1;
+    $key = "{$pid}__{$license}";
+    $_SESSION['fn_cart'][$key] = ($_SESSION['fn_cart'][$key] ?? 0) + 1;
     echo json_encode(['ok' => true, 'cart' => buildCartState($storeProducts, $storeVouchers)]);
     exit;
 }
 
 if ($action === 'update_qty') {
-    $pid = trim((string)($input['product_id'] ?? ''));
+    $key = trim((string)($input['product_key'] ?? $input['product_id'] ?? ''));
     $delta = (int)($input['delta'] ?? 0);
-    if (isset($_SESSION['fn_cart'][$pid])) {
-        $newQty = $_SESSION['fn_cart'][$pid] + $delta;
+    if (isset($_SESSION['fn_cart'][$key])) {
+        $newQty = $_SESSION['fn_cart'][$key] + $delta;
         if ($newQty <= 0) {
-            unset($_SESSION['fn_cart'][$pid]);
+            unset($_SESSION['fn_cart'][$key]);
         } else {
-            $_SESSION['fn_cart'][$pid] = $newQty;
+            $_SESSION['fn_cart'][$key] = $newQty;
         }
     }
     echo json_encode(['ok' => true, 'cart' => buildCartState($storeProducts, $storeVouchers)]);

@@ -82,22 +82,43 @@ sortSelect?.addEventListener('change', applyCatalogFilters);
 // ----------------------------------------------------------------------------
 const productModal = document.getElementById('productModal');
 let modalProductId = null;
+let modalLicense = 'personal';
+
+function updateModalPricing(prod) {
+  if (!prod) return;
+  const mult = modalLicense === 'commercial' ? 2 : 1;
+  document.getElementById('pmPrice').textContent = formatRp(prod.price * mult);
+  document.getElementById('pmOldPrice').textContent = formatRp(prod.original_price * mult);
+}
 
 function openProductModal(pid) {
   const prod = PRODUCTS.find((p) => p.id === pid);
   if (!prod) return;
   modalProductId = prod.id;
+  modalLicense = 'personal';
+  document.querySelectorAll('.lic-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.license === 'personal');
+  });
   document.getElementById('pmId').textContent = `${prod.id} // ${prod.version}`;
   document.getElementById('pmTitle').textContent = prod.title;
   document.getElementById('pmDesc').textContent = prod.desc;
-  document.getElementById('pmPrice').textContent = formatRp(prod.price);
-  document.getElementById('pmOldPrice').textContent = formatRp(prod.original_price);
+  updateModalPricing(prod);
   document.getElementById('pmFeatures').innerHTML = prod.features.map((f) => `<li>${f}</li>`).join('');
   const previewLink = document.getElementById('pmPreviewLink');
   if (previewLink && prod.preview_url) previewLink.href = prod.preview_url;
   productModal.classList.add('open');
   productModal.setAttribute('aria-hidden', 'false');
 }
+
+document.querySelectorAll('.lic-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    modalLicense = btn.dataset.license === 'commercial' ? 'commercial' : 'personal';
+    document.querySelectorAll('.lic-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const prod = PRODUCTS.find((p) => p.id === modalProductId);
+    updateModalPricing(prod);
+  });
+});
 
 function closeProductModal() {
   if (document.activeElement instanceof HTMLElement && productModal.contains(document.activeElement)) {
@@ -147,16 +168,16 @@ function renderCart(cart) {
         <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--fn-orange);">${formatRp(item.price)}</div>
       </div>
       <div class="cart-qty">
-        <button type="button" data-qty-id="${item.id}" data-delta="-1">-</button>
+        <button type="button" data-qty-key="${item.key || item.id}" data-delta="-1">-</button>
         <span>${item.qty}</span>
-        <button type="button" data-qty-id="${item.id}" data-delta="1">+</button>
+        <button type="button" data-qty-key="${item.key || item.id}" data-delta="1">+</button>
       </div>
     </div>
   `).join('');
 
-  listEl.querySelectorAll('[data-qty-id]').forEach((btn) => {
+  listEl.querySelectorAll('[data-qty-key]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const data = await apiCall({ action: 'update_qty', product_id: btn.dataset.qtyId, delta: Number(btn.dataset.delta) });
+      const data = await apiCall({ action: 'update_qty', product_key: btn.dataset.qtyKey, delta: Number(btn.dataset.delta) });
       if (data.ok) renderCart(data.cart);
     });
   });
@@ -203,8 +224,8 @@ function renderOrders(orders) {
   });
 }
 
-async function addToCart(pid) {
-  const data = await apiCall({ action: 'add_to_cart', product_id: pid });
+async function addToCart(pid, license = 'personal') {
+  const data = await apiCall({ action: 'add_to_cart', product_id: pid, license });
   if (data.ok) {
     renderCart(data.cart);
     cartDrawer.classList.add('open');
@@ -213,13 +234,14 @@ async function addToCart(pid) {
 }
 
 document.querySelectorAll('.add-cart-btn').forEach((btn) => {
-  btn.addEventListener('click', () => addToCart(btn.dataset.id));
+  btn.addEventListener('click', () => addToCart(btn.dataset.id, 'personal'));
 });
 
 document.getElementById('pmAddCartBtn')?.addEventListener('click', () => {
   if (modalProductId) {
+    const lic = modalLicense;
     closeProductModal();
-    addToCart(modalProductId);
+    addToCart(modalProductId, lic);
   }
 });
 
