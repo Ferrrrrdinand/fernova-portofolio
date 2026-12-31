@@ -238,6 +238,17 @@ body {
   color: var(--accent);
   min-width: 72px;
   text-align: right;
+  white-space: nowrap;
+}
+
+.ui-sensor-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--hp-color);
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  background: rgba(0, 255, 136, 0.08);
+  padding: 0.22rem 0.5rem;
+  white-space: nowrap;
 }
 
 /* ==========================================================================

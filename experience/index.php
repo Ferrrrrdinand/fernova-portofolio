@@ -93,6 +93,8 @@ $totalPhotos = array_sum(array_map(fn($g) => count($g['photos']), $experienceGro
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/desktop-ui.css" />
+  <link rel="stylesheet" href="../assets/css/mobile-ui.css" />
   <style>
     .exp-gallery-grid {
       display: grid;
@@ -220,7 +222,7 @@ $totalPhotos = array_sum(array_map(fn($g) => count($g['photos']), $experienceGro
     }
   </style>
 </head>
-<body data-theme="cyan">
+<body data-theme="cyan" data-ui-mode="desktop">
   <div class="hud-scanlines" aria-hidden="true"></div>
   <div class="hud-grid-bg" aria-hidden="true"></div>
 
@@ -239,12 +241,14 @@ $totalPhotos = array_sum(array_map(fn($g) => count($g['photos']), $experienceGro
     </nav>
 
     <div class="hud-topbar-right">
+      <span class="ui-sensor-badge" id="uiSensorBadge" title="Automatic Screen Sensor">UI: COMPUTER</span>
       <div class="theme-switcher" role="group" aria-label="HUD Color Mode">
         <button class="theme-btn active" data-set-theme="cyan">CYBER</button>
         <button class="theme-btn" data-set-theme="magenta">NEON</button>
         <button class="theme-btn" data-set-theme="matrix">MATRIX</button>
       </div>
       <div class="hud-clock" id="hudClock"><?= date('H:i:s') ?></div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Navigation Menu">[ &#9776; MENU ]</button>
     </div>
   </header>
 
@@ -316,6 +320,7 @@ $totalPhotos = array_sum(array_map(fn($g) => count($g['photos']), $experienceGro
     <span>© <?= date('Y') ?> FERDINAND_W // ALL_RIGHTS_RESERVED</span>
   </footer>
 
+  <script src="../assets/js/viewport-sensor.js"></script>
   <script src="../assets/js/app.js"></script>
   <script>
     const photoModal = document.getElementById('photoModal');

@@ -15,8 +15,10 @@ $activeTheme = isset($_GET['theme']) && in_array($_GET['theme'], $allowedThemes,
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/desktop-ui.css" />
+  <link rel="stylesheet" href="assets/css/mobile-ui.css" />
 </head>
-<body data-theme="<?= htmlspecialchars($activeTheme) ?>">
+<body data-theme="<?= htmlspecialchars($activeTheme) ?>" data-ui-mode="desktop">
   <!-- Subtle CRT / HUD Grid Overlay -->
   <div class="hud-scanlines" aria-hidden="true"></div>
   <div class="hud-grid-bg" aria-hidden="true"></div>
@@ -64,11 +66,13 @@ $activeTheme = isset($_GET['theme']) && in_array($_GET['theme'], $allowedThemes,
     </nav>
 
     <div class="hud-topbar-right">
+      <span class="ui-sensor-badge" id="uiSensorBadge" title="Automatic Screen Sensor">UI: COMPUTER</span>
       <div class="theme-switcher" role="group" aria-label="HUD Color Mode">
         <button class="theme-btn <?= $activeTheme === 'cyan' ? 'active' : '' ?>" data-set-theme="cyan" title="Cyber Cyan">CYBER</button>
         <button class="theme-btn <?= $activeTheme === 'magenta' ? 'active' : '' ?>" data-set-theme="magenta" title="Neon Overdrive">NEON</button>
         <button class="theme-btn <?= $activeTheme === 'matrix' ? 'active' : '' ?>" data-set-theme="matrix" title="Hacker Green">MATRIX</button>
       </div>
       <div class="hud-clock" id="hudClock"><?= date('H:i:s') ?></div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Navigation Menu">[ &#9776; MENU ]</button>
     </div>
   </header>

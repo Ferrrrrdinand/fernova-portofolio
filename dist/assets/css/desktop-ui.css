@@ -1,0 +1,56 @@
+/* ==========================================================================
+   COMPUTER / DESKTOP UI STYLES (SEPARATED MODULE)
+   ========================================================================== */
+
+body[data-ui-mode="desktop"] .mobile-menu-btn {
+  display: none;
+}
+
+body[data-ui-mode="desktop"] .hud-topbar {
+  flex-wrap: nowrap;
+  gap: 0.85rem;
+  padding: 0.6rem 1.25rem;
+}
+
+body[data-ui-mode="desktop"] .hud-topbar-left {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 0.9rem;
+}
+
+body[data-ui-mode="desktop"] .player-badge,
+body[data-ui-mode="desktop"] .lvl-pill,
+body[data-ui-mode="desktop"] .ui-sensor-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body[data-ui-mode="desktop"] .hud-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+body[data-ui-mode="desktop"] .hud-nav::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-ui-mode="desktop"] .nav-link {
+  white-space: nowrap;
+  font-size: 0.76rem;
+  padding: 0.32rem 0.52rem;
+}
+
+body[data-ui-mode="desktop"] .hud-topbar-right {
+  flex-shrink: 0;
+  gap: 0.6rem;
+}
+
+@media (max-width: 1260px) {
+  body[data-ui-mode="desktop"] .vital-bars {
+    display: none;
+  }
+}

@@ -1,0 +1,86 @@
+/* ==========================================================================
+   MOBILE UI STYLES (SEPARATED MODULE)
+   ========================================================================== */
+
+body[data-ui-mode="mobile"] .vital-bars {
+  display: none;
+}
+
+body[data-ui-mode="mobile"] .hud-topbar {
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.6rem 0.95rem;
+}
+
+body[data-ui-mode="mobile"] .hud-topbar-left {
+  flex: 1;
+  min-width: 0;
+}
+
+body[data-ui-mode="mobile"] .player-badge {
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+body[data-ui-mode="mobile"] .lvl-pill {
+  white-space: nowrap;
+}
+
+body[data-ui-mode="mobile"] .mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.28rem 0.6rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body[data-ui-mode="mobile"] .hud-nav {
+  display: none;
+  order: 4;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+body[data-ui-mode="mobile"] .hud-nav.mobile-open {
+  display: flex;
+}
+
+body[data-ui-mode="mobile"] .nav-link {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.84rem;
+}
+
+body[data-ui-mode="mobile"] .hud-clock {
+  display: none;
+}
+
+body[data-ui-mode="mobile"] .hero-grid,
+body[data-ui-mode="mobile"] .comms-grid,
+body[data-ui-mode="mobile"] .exp-ach-layout,
+body[data-ui-mode="mobile"] .exp-card-row {
+  grid-template-columns: 1fr;
+}
+
+body[data-ui-mode="mobile"] .character-body {
+  flex-direction: column;
+  text-align: center;
+}
+
+body[data-ui-mode="mobile"] .hero-actions {
+  justify-content: center;
+}
+
+body[data-ui-mode="mobile"] .channel-grid,
+body[data-ui-mode="mobile"] .comms-input-row {
+  grid-template-columns: 1fr;
+}
