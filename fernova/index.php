@@ -23,6 +23,8 @@ $brandColors = [
   <link rel="stylesheet" href="brand.css" />
 </head>
 <body>
+  <canvas id="fnBgCanvas" class="fn-bg-canvas" aria-hidden="true"></canvas>
+  <div id="storeToast" class="store-toast" role="status" aria-live="polite"></div>
   <!-- SHOPEE-STYLE FERNOVA STORE HEADER -->
   <header class="fn-topbar store-topbar">
     <div class="fn-brand-mini">

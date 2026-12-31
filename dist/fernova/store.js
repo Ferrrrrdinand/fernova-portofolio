@@ -6,6 +6,90 @@ const PRODUCTS = Array.isArray(window.FERNOVA_PRODUCTS) ? window.FERNOVA_PRODUCT
 const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
 // ----------------------------------------------------------------------------
+// 0. FERNOVA ANIMATED PARTICLE BACKGROUND, SCROLL REVEAL & TOAST
+// ----------------------------------------------------------------------------
+function showToast(msg) {
+  const toast = document.getElementById('storeToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+(function initFernovaCanvas() {
+  const canvas = document.getElementById('fnBgCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dots = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const count = w <= 768 ? 22 : 42;
+    dots = Array.from({ length: count }, (_, idx) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.38,
+      vy: (Math.random() - 0.5) * 0.38,
+      r: Math.random() * 1.8 + 1,
+      color: idx % 3 === 0 ? '#FF8A3D' : '#3B82F6'
+    }));
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < dots.length; i++) {
+      const a = dots[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      ctx.fillStyle = a.color;
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let j = i + 1; j < dots.length; j++) {
+        const b = dots[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 140) {
+          ctx.strokeStyle = '#3B82F6';
+          ctx.globalAlpha = (1 - d / 140) * 0.16;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+(function initScrollReveal() {
+  const els = document.querySelectorAll('.product-card, .hiw-step, .fn-swatch-card');
+  if (!('IntersectionObserver' in window)) return;
+  els.forEach((el) => el.classList.add('fn-reveal'));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach((el) => obs.observe(el));
+})();
+
+// ----------------------------------------------------------------------------
 // 1. FLASH SALE COUNTDOWN
 // ----------------------------------------------------------------------------
 (function initTimer() {
@@ -228,6 +312,7 @@ async function addToCart(pid, license = 'personal') {
   const data = await apiCall({ action: 'add_to_cart', product_id: pid, license });
   if (data.ok) {
     renderCart(data.cart);
+    showToast(`Added to cart (${license})`);
     cartDrawer.classList.add('open');
     cartDrawer.setAttribute('aria-hidden', 'false');
   }
@@ -249,6 +334,7 @@ document.querySelectorAll('[data-copy-voucher]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const code = btn.dataset.copyVoucher;
     document.getElementById('voucherInput').value = code;
+    showToast(`Voucher ${code} ready in cart!`);
     cartDrawer.classList.add('open');
     cartDrawer.setAttribute('aria-hidden', 'false');
   });
