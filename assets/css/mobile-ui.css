@@ -7,13 +7,17 @@ body[data-ui-mode="mobile"] .vital-bars {
 }
 
 body[data-ui-mode="mobile"] .hud-topbar {
+  display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 0.6rem 0.95rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.6rem 0.9rem;
 }
 
 body[data-ui-mode="mobile"] .hud-topbar-left {
-  flex: 1;
+  order: 1;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -27,6 +31,7 @@ body[data-ui-mode="mobile"] .lvl-pill {
 }
 
 body[data-ui-mode="mobile"] .mobile-menu-btn {
+  order: 2;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -38,6 +43,17 @@ body[data-ui-mode="mobile"] .mobile-menu-btn {
   padding: 0.28rem 0.6rem;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body[data-ui-mode="mobile"] .hud-topbar-right {
+  order: 3;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.4rem;
+  border-top: 1px dashed rgba(0, 240, 255, 0.16);
 }
 
 body[data-ui-mode="mobile"] .hud-nav {
@@ -46,7 +62,7 @@ body[data-ui-mode="mobile"] .hud-nav {
   width: 100%;
   flex-direction: column;
   gap: 0.35rem;
-  padding-top: 0.6rem;
+  padding-top: 0.55rem;
   border-top: 1px dashed var(--border-color);
 }
 

@@ -235,6 +235,8 @@ $totalPhotos = array_sum(array_map(fn($g) => count($g['photos']), $experienceGro
       </div>
     </div>
 
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Navigation Menu">[ &#9776; MENU ]</button>
+
     <nav class="hud-nav" aria-label="Experience Navigation">
       <a href="../index.php#experience" class="nav-link">[ &lt;- BACK_TO_PORTFOLIO ]</a>
       <a href="../fernova/" class="nav-link nav-fernova">[ FERNOVA ↗ ]</a>
@@ -248,7 +250,6 @@ $totalPhotos = array_sum(array_map(fn($g) => count($g['photos']), $experienceGro
         <button class="theme-btn" data-set-theme="matrix">MATRIX</button>
       </div>
       <div class="hud-clock" id="hudClock"><?= date('H:i:s') ?></div>
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Navigation Menu">[ &#9776; MENU ]</button>
     </div>
   </header>
 

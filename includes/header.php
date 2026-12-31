@@ -56,6 +56,8 @@ $activeTheme = isset($_GET['theme']) && in_array($_GET['theme'], $allowedThemes,
       </div>
     </div>
 
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Navigation Menu">[ &#9776; MENU ]</button>
+
     <nav class="hud-nav" aria-label="HUD Navigation">
       <a href="#hero" class="nav-link active">[01] BRIEFING</a>
       <a href="#goals" class="nav-link">[02] GOALS</a>
@@ -73,6 +75,5 @@ $activeTheme = isset($_GET['theme']) && in_array($_GET['theme'], $allowedThemes,
         <button class="theme-btn <?= $activeTheme === 'matrix' ? 'active' : '' ?>" data-set-theme="matrix" title="Hacker Green">MATRIX</button>
       </div>
       <div class="hud-clock" id="hudClock"><?= date('H:i:s') ?></div>
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Navigation Menu">[ &#9776; MENU ]</button>
     </div>
   </header>
