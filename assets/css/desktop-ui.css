@@ -60,6 +60,16 @@ body[data-ui-mode="desktop"] .hud-topbar-right {
   gap: 0.55rem;
 }
 
+body[data-ui-mode="desktop"] .hero-actions {
+  flex-wrap: nowrap;
+  gap: 0.55rem;
+}
+
+body[data-ui-mode="desktop"] .hero-actions .cyber-btn {
+  padding: 0.54rem 0.78rem;
+  font-size: 0.75rem;
+}
+
 @media (max-width: 1520px) {
   body[data-ui-mode="desktop"] .vital-bars {
     display: none;
