@@ -4,3 +4,4 @@ Thumbs.db
 *.log
 storage/*.json
 fernova/storage/*.json
+*.local.txt

@@ -110,9 +110,9 @@ $achievements = [
     [
         'code' => 'ACH-03',
         'icon' => 'shield',
-        'xp' => '+1,000 XP // 2024',
-        'title' => 'FULL-STACK PHP OPERATOR',
-        'photo' => 'achievements/ach-3.jpg',
-        'desc' => 'Engineered encrypted APIs, modern authentication, and automated deployment pipelines.',
+        'xp' => '+1,500 XP // 2023',
+        'title' => 'AWARDING & TEAM CELEBRATION',
+        'photo' => 'achievements/komunikasi-fiesta-awarding-group.jpg',
+        'desc' => 'Celebrated competition victory on stage alongside the winning media and production team.',
     ],
 ];

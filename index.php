@@ -176,7 +176,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
             <div class="hud-photo-frame ach-photo">
               <?php if ($hasAchPhoto): ?>
-                <img src="<?= htmlspecialchars($ach['photo']) ?>" alt="<?= htmlspecialchars($ach['title']) ?>" loading="lazy" />
+                <img src="<?= htmlspecialchars($ach['photo']) ?>" alt="<?= htmlspecialchars($ach['title']) ?>" />
               <?php else: ?>
                 <div class="photo-placeholder">
                   <svg class="hud-vector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

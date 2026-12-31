@@ -85,8 +85,11 @@ function showToast(msg) {
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.02, rootMargin: '120px 0px' });
   els.forEach((el) => obs.observe(el));
+  setTimeout(() => {
+    els.forEach((el) => el.classList.add('in-view'));
+  }, 600);
 })();
 
 // ----------------------------------------------------------------------------
