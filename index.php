@@ -350,29 +350,27 @@ require_once __DIR__ . '/includes/header.php';
             </button>
           </div>
 
-          <div class="recent-packets">
-            <div class="sub-heading">// RECENT_PACKETS (PHP_LOG)</div>
-            <?php
-              $logPath = __DIR__ . '/storage/comms_log.json';
-              $recentPackets = [];
-              if (file_exists($logPath)) {
-                  $decodedLog = json_decode((string)file_get_contents($logPath), true);
-                  if (is_array($decodedLog)) {
-                      $recentPackets = array_slice(array_reverse($decodedLog), 0, 3);
-                  }
-              }
-            ?>
-            <?php if (empty($recentPackets)): ?>
-              <div class="packet-empty">&gt; No transmissions logged yet.</div>
-            <?php else: ?>
+          <?php
+            $logPath = __DIR__ . '/storage/comms_log.json';
+            $recentPackets = [];
+            if (file_exists($logPath)) {
+                $decodedLog = json_decode((string)file_get_contents($logPath), true);
+                if (is_array($decodedLog)) {
+                    $recentPackets = array_slice(array_reverse($decodedLog), 0, 3);
+                }
+            }
+          ?>
+          <?php if (!empty($recentPackets)): ?>
+            <div class="recent-packets">
+              <div class="sub-heading">// RECENT_PACKETS (PHP_LOG)</div>
               <?php foreach ($recentPackets as $pkt): ?>
                 <div class="packet-item">
                   <span class="pkt-id">[<?= htmlspecialchars($pkt['packet_id'] ?? 'PKT') ?>]</span>
                   <span class="pkt-meta"><?= htmlspecialchars(strtoupper($pkt['name'] ?? 'ANON')) ?> // <?= htmlspecialchars($pkt['mission'] ?? 'QUEST') ?></span>
                 </div>
               <?php endforeach; ?>
-            <?php endif; ?>
-          </div>
+            </div>
+          <?php endif; ?>
         </div>
       </div>
     </section>

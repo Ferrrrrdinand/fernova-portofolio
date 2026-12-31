@@ -1,14 +1,6 @@
 <?php
 session_start();
 require_once __DIR__ . '/data/store.php';
-
-$brandColors = [
-    ['name' => 'Midnight Blue', 'hex' => '#0B1F44', 'traits' => 'Professional, Trust, Stability'],
-    ['name' => 'Nova Blue', 'hex' => '#3B82F6', 'traits' => 'Innovation, Technology, Creativity'],
-    ['name' => 'Soft Orange', 'hex' => '#FF8A3D', 'traits' => 'Energy, Spirit, New Opportunities'],
-    ['name' => 'Light Gray', 'hex' => '#E5E7EB', 'traits' => 'Balance, Modern, Flexibility'],
-    ['name' => 'Charcoal', 'hex' => '#1F2937', 'traits' => 'Strength, Elegance, Seriousness'],
-];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -249,23 +241,6 @@ $brandColors = [
       </div>
     </section>
 
-    <!-- BRAND IDENTITY FOOTER SUMMARY (KEPT ISOLATED IN /fernova) -->
-    <section class="fn-section" id="brand">
-      <div class="fn-section-head">
-        <span class="fn-section-code">FERNOVA // BRAND_SYSTEM (EST. 2025)</span>
-        <h2>OFFICIAL BRAND PALETTE</h2>
-      </div>
-      <div class="fn-palette-grid">
-        <?php foreach ($brandColors as $color): ?>
-          <div class="fn-swatch-card">
-            <div class="fn-swatch-color" style="background: <?= htmlspecialchars($color['hex']) ?>;"></div>
-            <strong><?= htmlspecialchars($color['name']) ?></strong>
-            <div class="fn-swatch-hex"><?= htmlspecialchars($color['hex']) ?></div>
-            <p class="fn-swatch-traits"><?= htmlspecialchars($color['traits']) ?></p>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </section>
   </main>
 
   <!-- PRODUCT DETAIL MODAL -->

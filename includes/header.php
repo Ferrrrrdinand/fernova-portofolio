@@ -33,29 +33,6 @@ $activeTheme = isset($_GET['theme']) && in_array($_GET['theme'], $allowedThemes,
         <span class="player-tag">PLAYER // <strong><?= htmlspecialchars($player['tag']) ?></strong></span>
         <span class="lvl-pill">LVL <?= (int)$player['level'] ?></span>
       </div>
-      <div class="vital-bars">
-        <div class="vital-item" title="Health / Availability">
-          <span class="vital-label">HP</span>
-          <div class="segmented-bar hp-bar">
-            <span style="width: <?= (int)$player['hp'] ?>%"></span>
-          </div>
-          <span class="vital-val"><?= (int)$player['hp'] ?>/<?= (int)$player['hp_max'] ?></span>
-        </div>
-        <div class="vital-item" title="Energy / Focus">
-          <span class="vital-label">EN</span>
-          <div class="segmented-bar en-bar">
-            <span style="width: <?= (int)$player['energy'] ?>%"></span>
-          </div>
-          <span class="vital-val"><?= (int)$player['energy'] ?>%</span>
-        </div>
-        <div class="vital-item" title="Experience Points">
-          <span class="vital-label">XP</span>
-          <div class="segmented-bar xp-bar">
-            <span style="width: <?= (int)$player['xp_pct'] ?>%"></span>
-          </div>
-          <span class="vital-val"><?= htmlspecialchars($player['xp']) ?></span>
-        </div>
-      </div>
     </div>
 
     <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle Navigation Menu">[ &#9776; MENU ]</button>
