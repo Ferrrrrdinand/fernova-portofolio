@@ -139,8 +139,60 @@ $brandColors = [
             <div class="product-thumb">
               <span class="discount-badge">-<?= $discountPct ?>%</span>
               <span class="top-badge"><?= htmlspecialchars($prod['badge']) ?></span>
-              <div class="thumb-code"><?= htmlspecialchars($prod['id']) ?></div>
-              <div class="thumb-ver"><?= htmlspecialchars($prod['version']) ?></div>
+
+              <div class="thumb-anim thumb-<?= htmlspecialchars(strtolower($prod['id'])) ?>" aria-hidden="true">
+                <?php if ($prod['id'] === 'FN-TPL-02'): ?>
+                  <div class="mini-invite">
+                    <div class="mi-title"></div>
+                    <div class="mi-cd"><span></span><span></span><span></span></div>
+                    <div class="mi-btn"></div>
+                  </div>
+                <?php elseif ($prod['id'] === 'FN-TPL-01'): ?>
+                  <div class="mini-shop">
+                    <div class="ms-cards"><span></span><span></span><span></span></div>
+                    <div class="ms-wa">WA ORDER</div>
+                  </div>
+                <?php elseif ($prod['id'] === 'FN-TPL-03'): ?>
+                  <div class="mini-agency">
+                    <div class="ma-hero"></div>
+                    <div class="ma-cols"><span></span><span></span><span></span></div>
+                  </div>
+                <?php elseif ($prod['id'] === 'FN-MOD-01'): ?>
+                  <div class="mini-dock-scene">
+                    <div class="md-win"></div>
+                    <div class="md-dock"><i></i><i></i><i></i><i></i></div>
+                  </div>
+                <?php elseif ($prod['id'] === 'FN-MOD-02'): ?>
+                  <div class="mini-sidebar-scene">
+                    <div class="msb-rail"><span></span><span></span><span></span></div>
+                    <div class="msb-main"><div></div><div></div></div>
+                  </div>
+                <?php elseif ($prod['id'] === 'FN-MOD-03'): ?>
+                  <div class="mini-mega-scene">
+                    <div class="mm-bar"><span></span><span></span></div>
+                    <div class="mm-drop"><i></i><i></i><i></i></div>
+                  </div>
+                <?php elseif ($prod['id'] === 'FN-MOD-04'): ?>
+                  <div class="mini-cmd-scene">
+                    <div class="mc-box">
+                      <div class="mc-input">Ctrl+K</div>
+                      <div class="mc-row"></div>
+                      <div class="mc-row active"></div>
+                    </div>
+                  </div>
+                <?php else: ?>
+                  <div class="mini-bundle-scene">
+                    <div class="mb-card c1"></div>
+                    <div class="mb-card c2"></div>
+                    <div class="mb-card c3">7-IN-1</div>
+                  </div>
+                <?php endif; ?>
+              </div>
+
+              <div class="thumb-meta-bar">
+                <span><?= htmlspecialchars($prod['id']) ?></span>
+                <span><?= htmlspecialchars($prod['version']) ?></span>
+              </div>
             </div>
 
             <div class="product-body">

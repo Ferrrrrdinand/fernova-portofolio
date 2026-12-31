@@ -578,15 +578,106 @@ body {
 }
 
 .product-thumb {
-  height: 125px;
-  background: linear-gradient(135deg, var(--fn-midnight), var(--fn-charcoal));
+  height: 150px;
+  background: radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.22), var(--fn-midnight) 70%);
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   border-bottom: 1px solid var(--fn-border);
+  overflow: hidden;
+  padding: 0.75rem;
 }
+
+.thumb-meta-bar {
+  position: absolute;
+  bottom: 6px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--fn-muted);
+  pointer-events: none;
+}
+
+.thumb-anim {
+  width: 156px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FN-TPL-02: Wedding Invite */
+.mini-invite { width: 112px; padding: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,138,61,0.45); border-radius: 6px; display: grid; gap: 6px; animation: floatY 3s ease-in-out infinite; }
+.mi-title { height: 7px; width: 65%; margin: 0 auto; background: var(--fn-orange); border-radius: 3px; }
+.mi-cd { display: flex; gap: 5px; justify-content: center; }
+.mi-cd span { width: 18px; height: 18px; background: rgba(59,130,246,0.45); border-radius: 4px; animation: pulseSoft 1.8s infinite; }
+.mi-cd span:nth-child(2) { animation-delay: 0.3s; }
+.mi-cd span:nth-child(3) { animation-delay: 0.6s; }
+.mi-btn { height: 8px; width: 55%; margin: 0 auto; background: #fff; opacity: 0.7; border-radius: 4px; }
+
+/* FN-TPL-01: Culinary Store */
+.mini-shop { width: 136px; display: grid; gap: 8px; }
+.ms-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ms-cards span { height: 38px; background: rgba(255,255,255,0.1); border: 1px solid var(--fn-border); border-radius: 5px; animation: cardBob 2.4s ease-in-out infinite; }
+.ms-cards span:nth-child(2) { animation-delay: 0.3s; }
+.ms-cards span:nth-child(3) { animation-delay: 0.6s; }
+.ms-wa { justify-self: end; font-family: var(--font-mono); font-size: 0.62rem; background: #16a34a; color: #fff; padding: 2px 7px; border-radius: 999px; animation: pulseSoft 1.6s infinite; }
+
+/* FN-TPL-03: Agency */
+.mini-agency { width: 136px; display: grid; gap: 7px; }
+.ma-hero { height: 28px; background: linear-gradient(90deg, rgba(59,130,246,0.45), rgba(255,138,61,0.25)); border-radius: 5px; animation: pulseSoft 2.5s infinite; }
+.ma-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ma-cols span { height: 28px; background: rgba(255,255,255,0.08); border: 1px solid var(--fn-border); border-radius: 4px; }
+
+/* FN-MOD-01: Floating Dock */
+.mini-dock-scene { width: 136px; height: 74px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.md-win { width: 100%; height: 46px; border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; background: rgba(255,255,255,0.04); }
+.md-dock { display: flex; gap: 6px; padding: 4px 8px; background: rgba(59,130,246,0.25); border: 1px solid var(--fn-nova); border-radius: 999px; }
+.md-dock i { width: 12px; height: 12px; border-radius: 4px; background: #fff; display: block; animation: dockBounce 2.4s infinite; }
+.md-dock i:nth-child(2) { animation-delay: 0.35s; background: var(--fn-orange); }
+.md-dock i:nth-child(3) { animation-delay: 0.7s; }
+.md-dock i:nth-child(4) { animation-delay: 1.05s; }
+
+/* FN-MOD-02: Collapsible Sidebar */
+.mini-sidebar-scene { width: 136px; height: 68px; border: 1px solid var(--fn-border); border-radius: 6px; display: flex; overflow: hidden; background: rgba(255,255,255,0.04); }
+.msb-rail { background: rgba(59,130,246,0.35); padding: 6px; display: grid; gap: 5px; align-content: start; animation: sidebarToggle 3.2s ease-in-out infinite; }
+.msb-rail span { height: 6px; background: #fff; border-radius: 3px; opacity: 0.8; }
+.msb-main { flex: 1; padding: 8px; display: grid; gap: 6px; align-content: start; }
+.msb-main div { height: 14px; background: rgba(255,255,255,0.09); border-radius: 4px; }
+
+/* FN-MOD-03: Mega Menu */
+.mini-mega-scene { width: 136px; height: 70px; display: grid; gap: 4px; align-content: start; }
+.mm-bar { height: 14px; background: rgba(255,255,255,0.12); border-radius: 4px; display: flex; align-items: center; gap: 6px; padding: 0 6px; }
+.mm-bar span { width: 24px; height: 5px; background: var(--fn-nova); border-radius: 2px; }
+.mm-drop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 6px; background: rgba(11,31,68,0.95); border: 1px solid var(--fn-nova); border-radius: 5px; animation: megaOpen 3s ease-in-out infinite; transform-origin: top; }
+.mm-drop i { height: 28px; background: rgba(255,255,255,0.08); border-radius: 3px; display: block; }
+
+/* FN-MOD-04: Command Palette */
+.mini-cmd-scene { width: 136px; height: 72px; display: flex; align-items: center; justify-content: center; }
+.mc-box { width: 122px; background: #090d16; border: 1px solid var(--fn-orange); border-radius: 6px; padding: 6px; display: grid; gap: 4px; animation: cmdPop 2.8s ease-in-out infinite; }
+.mc-input { font-family: var(--font-mono); font-size: 0.62rem; color: var(--fn-orange); border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 2px; }
+.mc-row { height: 8px; background: rgba(255,255,255,0.09); border-radius: 3px; }
+.mc-row.active { background: rgba(59,130,246,0.55); }
+
+/* FN-BND-01: Bundle */
+.mini-bundle-scene { width: 120px; height: 72px; position: relative; display: flex; align-items: center; justify-content: center; }
+.mb-card { position: absolute; width: 78px; height: 50px; border-radius: 6px; border: 1px solid var(--fn-nova); background: var(--fn-midnight); transition: transform 0.3s; }
+.mb-card.c1 { transform: rotate(-10deg) translateX(-14px); opacity: 0.55; animation: floatY 3s infinite; }
+.mb-card.c2 { transform: rotate(8deg) translateX(14px); opacity: 0.75; border-color: var(--fn-orange); animation: floatY 3s 0.4s infinite; }
+.mb-card.c3 { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 0.78rem; color: #fff; background: linear-gradient(135deg, var(--fn-nova), var(--fn-orange)); border: none; }
+
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes pulseSoft { 0%,100% { opacity: 0.65; } 50% { opacity: 1; } }
+@keyframes cardBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes dockBounce { 0%,100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-5px) scale(1.25); } }
+@keyframes sidebarToggle { 0%,100% { width: 46px; } 50% { width: 22px; } }
+@keyframes megaOpen { 0%,100% { opacity: 0.35; transform: scaleY(0.75); } 50% { opacity: 1; transform: scaleY(1); } }
+@keyframes cmdPop { 0%,100% { transform: scale(0.95); opacity: 0.85; } 50% { transform: scale(1.03); opacity: 1; } }
 
 .discount-badge {
   position: absolute;
