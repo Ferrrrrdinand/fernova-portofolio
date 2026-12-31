@@ -223,6 +223,8 @@ $totalPhotos = array_sum(array_map(fn($g) => count($g['photos']), $experienceGro
   </style>
 </head>
 <body data-theme="cyan" data-ui-mode="desktop">
+  <canvas id="cyberBgCanvas" class="cyber-bg-canvas" aria-hidden="true"></canvas>
+  <div class="hud-cyber-aura" aria-hidden="true"></div>
   <div class="hud-scanlines" aria-hidden="true"></div>
   <div class="hud-grid-bg" aria-hidden="true"></div>
 

@@ -19,7 +19,9 @@ $activeTheme = isset($_GET['theme']) && in_array($_GET['theme'], $allowedThemes,
   <link rel="stylesheet" href="assets/css/mobile-ui.css" />
 </head>
 <body data-theme="<?= htmlspecialchars($activeTheme) ?>" data-ui-mode="desktop">
-  <!-- Subtle CRT / HUD Grid Overlay -->
+  <!-- Cyber Web Neural Canvas, Grid & Scanlines -->
+  <canvas id="cyberBgCanvas" class="cyber-bg-canvas" aria-hidden="true"></canvas>
+  <div class="hud-cyber-aura" aria-hidden="true"></div>
   <div class="hud-scanlines" aria-hidden="true"></div>
   <div class="hud-grid-bg" aria-hidden="true"></div>
 

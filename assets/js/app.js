@@ -3,6 +3,87 @@
 // ============================================================================
 
 // ----------------------------------------------------------------------------
+// 0. ANIMATED CYBER WEB NEURAL MESH BACKGROUND
+// ----------------------------------------------------------------------------
+(function initCyberWebBg() {
+  const canvas = document.getElementById('cyberBgCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0;
+  let h = 0;
+  let nodes = [];
+  const mouse = { x: -9999, y: -9999 };
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const count = w <= 768 ? 26 : 48;
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.6 + 1.1
+    }));
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  resize();
+
+  function frame() {
+    const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#00f0ff';
+    ctx.clearRect(0, 0, w, h);
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 145) {
+          ctx.strokeStyle = accent;
+          ctx.globalAlpha = (1 - dist / 145) * 0.22;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      const mDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (mDist < 170) {
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = (1 - mDist / 170) * 0.38;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  frame();
+})();
+
+// ----------------------------------------------------------------------------
 // 1. LIVE HUD CLOCK
 // ----------------------------------------------------------------------------
 function updateClock() {
