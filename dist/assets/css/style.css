@@ -289,16 +289,18 @@ body {
 
 .hud-panel {
   background: var(--bg-panel);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
   position: relative;
   padding: 1.35rem 1.5rem;
-  clip-path: polygon(
-    0 10px, 10px 0,
-    calc(100% - 10px) 0, 100% 10px,
-    100% calc(100% - 10px), calc(100% - 10px) 100%,
-    10px 100%, 0 calc(100% - 10px)
-  );
-  box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.04), 0 8px 28px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.hud-panel:hover {
+  border-color: rgba(0, 240, 255, 0.52);
+  box-shadow: inset 0 0 28px rgba(0, 240, 255, 0.07), 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 .hud-panel::before {
@@ -923,28 +925,59 @@ body {
 
 .exp-card-row {
   display: grid;
-  grid-template-columns: 1fr 210px;
-  gap: 1.25rem;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
   align-items: center;
 }
 
 .hud-photo-frame {
   border: 1px solid var(--border-color);
-  background: #03060e;
+  border-radius: 10px;
+  background: rgba(6, 12, 26, 0.55);
   overflow: hidden;
   position: relative;
-  aspect-ratio: 4 / 3;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hud-photo-frame:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px var(--accent-dim);
 }
 
 .hud-photo-frame img {
+  width: auto;
+  max-width: 100%;
+  max-height: 230px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud-photo-frame:hover img {
+  transform: scale(1.03);
+}
+
+.exp-photo {
+  justify-self: end;
+}
+
+.ach-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.ach-photo img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
-  display: block;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 25%;
 }
 
 .photo-placeholder {
@@ -971,9 +1004,8 @@ body {
   align-items: stretch;
 }
 
-.ach-photo {
-  width: 100%;
-  aspect-ratio: 4 / 3;
+.ach-placeholder-icon {
+  font-size: 1.6rem;
 }
 
 .hud-vector-icon {

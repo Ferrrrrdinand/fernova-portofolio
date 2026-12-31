@@ -87,6 +87,14 @@ body[data-ui-mode="mobile"] .exp-card-row {
   grid-template-columns: 1fr;
 }
 
+body[data-ui-mode="mobile"] .exp-photo {
+  justify-self: center;
+}
+
+body[data-ui-mode="mobile"] .hud-photo-frame img {
+  max-height: 320px;
+}
+
 body[data-ui-mode="mobile"] .character-body {
   flex-direction: column;
   text-align: center;
