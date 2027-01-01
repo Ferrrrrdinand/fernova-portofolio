@@ -313,7 +313,10 @@ function renderOrders(orders) {
             }
           </div>
         `).join('')}
-        ${!isPaid ? `<button type="button" class="fn-btn secondary approve-order-btn" data-order-id="${o.order_id}" style="margin-top:0.65rem; padding:0.35rem 0.75rem; font-size:0.75rem;">[ ADMIN_VERIFY_PAYMENT ]</button>` : ''}
+        ${!isPaid ? `<div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.65rem;">
+          <a href="https://wa.me/6281234567890?text=${encodeURIComponent(`Halo Fernova, saya mau konfirmasi pembayaran Order ${o.order_id} sebesar ${formatRp(o.total)}`)}" target="_blank" rel="noopener noreferrer" class="fn-btn primary" style="padding:0.35rem 0.75rem; font-size:0.75rem;">[ CONFIRM_VIA_WHATSAPP ]</a>
+          <button type="button" class="fn-btn secondary approve-order-btn" data-order-id="${o.order_id}" style="padding:0.35rem 0.75rem; font-size:0.75rem;">[ ADMIN_VERIFY_PAYMENT ]</button>
+        </div>` : ''}
       </div>
     `;
   }).join('');

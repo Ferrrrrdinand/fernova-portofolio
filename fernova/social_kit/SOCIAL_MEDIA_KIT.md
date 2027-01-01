@@ -22,7 +22,7 @@ Seluruh aset desain dan teks profil di bawah ini siap dipakai untuk **Facebook P
 - **Bio:**
   ```text
   Ideas • Craft • Evolve
-  Web Templates (from Rp 99K) & UI Modules (from Rp 25K)
+  Web Templates (from Rp 49K) & UI Modules (from Rp 15K)
   Live Demo • Instant Download • Commercial Ready
   ```
 - **Website Link:** `https://www.ferdinandleandro.my.id/fernova/`
@@ -32,9 +32,9 @@ Seluruh aset desain dan teks profil di bawah ini siap dipakai untuk **Facebook P
 Butuh template website siap pakai atau modul navigasi modern tanpa ngoding dari nol?
 
 Di FERNOVA STORE tersedia:
-- Modul UI & Navigasi mulai Rp 25.000
-- Template Website UMKM, Event & Agency mulai Rp 99.000
-- Paket Hemat 7-in-1 Starter Bundle Rp 249.000
+- Modul UI & Navigasi mulai Rp 15.000
+- Template Website UMKM, Event & Agency mulai Rp 49.000
+- Paket Hemat 7-in-1 Starter Bundle Rp 149.000
 
 Bisa coba LIVE DEMO langsung sebelum beli + Instant Download setelah checkout!
 Kunjungi: https://www.ferdinandleandro.my.id/fernova/

@@ -4,10 +4,10 @@ Panduan praktis cara memasarkan dan menjual template website serta modul UI/PHP 
 
 ---
 
-## 1. Struktur Harga & Lisensi
-- **Modul UI / Navigasi / Komponen:** Mulai dari **Rp 25.000** (`Rp 25.000 – Rp 39.000`).
-- **Template Website Siap Pakai:** Mulai dari **Rp 99.000** (`Rp 99.000 – Rp 149.000`).
-- **Starter Bundle (7-in-1):** **Rp 249.000** (hemat ~50% dibanding beli satuan).
+## 1. Struktur Harga & Lisensi (Murah Meriah)
+- **Modul UI / Navigasi / Komponen:** Mulai dari **Rp 15.000** (`Rp 15.000 – Rp 25.000`).
+- **Template Website Siap Pakai:** Mulai dari **Rp 49.000** (`Rp 49.000 – Rp 79.000`).
+- **Starter Bundle (7-in-1):** **Rp 149.000** (hemat ~47% dibanding beli satuan).
 - **Skema Lisensi:**
   - **Personal License (1x harga):** Untuk 1 proyek pribadi/belajar.
   - **Commercial / Client License (2x harga):** Untuk freelancer/agensi yang memakai template pada proyek klien (tidak untuk dijual ulang mentah).

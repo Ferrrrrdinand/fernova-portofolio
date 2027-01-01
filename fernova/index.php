@@ -69,7 +69,7 @@ require_once __DIR__ . '/data/store.php';
             <span class="flash-title">FLASH SALE</span>
             <span class="flash-timer" id="flashTimer">02:45:19</span>
           </div>
-          <p class="flash-sub">Modules from <strong>Rp 25.000</strong> &bull; Web Templates from <strong>Rp 99.000</strong>. Instant download after checkout!</p>
+          <p class="flash-sub">Modules from <strong>Rp 15.000</strong> &bull; Web Templates from <strong>Rp 49.000</strong>. Instant download after checkout!</p>
           <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
             <button type="button" class="fn-btn primary" id="filterFlashBtn">[ VIEW_FLASH_DEALS ]</button>
             <a href="https://wa.me/6281234567890?text=Halo%20Fernova%2C%20saya%20mau%20tanya%20tentang%20template%20dan%20modul." target="_blank" rel="noopener noreferrer" class="fn-btn secondary">[ ASK_VIA_WHATSAPP ]</a>

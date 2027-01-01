@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FERNOVA — 1080x1920 Intro Video Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #071226; color: #f3f4f6; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 1.5rem; gap: 1rem; min-height: 100vh; }
+    .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; justify-content: center; }
+    button, a.dl-btn { background: #3B82F6; color: #fff; border: none; padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 0.92rem; }
+    button.orange { background: #FF8A3D; color: #071226; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { font-family: monospace; color: #93c5fd; font-size: 0.9rem; }
+    canvas { height: 74vh; width: auto; aspect-ratio: 9 / 16; border: 1px solid rgba(59,130,246,0.45); border-radius: 14px; box-shadow: 0 18px 48px rgba(0,0,0,0.55); }
+  </style>
+</head>
+<body>
+  <h1 style="font-size:1.25rem;">FERNOVA — Short Intro Video (1080×1920 Reels / TikTok)</h1>
+  <div class="controls">
+    <button id="playBtn">Preview Loop</button>
+    <button id="recordBtn" class="orange">Record &amp; Download 12s HD Video (.webm)</button>
+    <a id="downloadLink" class="dl-btn" style="display:none;" download="fernova-intro-1080x1920.webm">Download Video</a>
+  </div>
+  <div class="status" id="statusText">Ready — click "Record &amp; Download 12s HD Video" to export.</div>
+  <canvas id="vidCanvas" width="1080" height="1920"></canvas>
+
+  <script>
+    const canvas = document.getElementById('vidCanvas');
+    const ctx = canvas.getContext('2d');
+    const statusText = document.getElementById('statusText');
+    const downloadLink = document.getElementById('downloadLink');
+    const recordBtn = document.getElementById('recordBtn');
+
+    const DURATION = 12000; // 12 seconds
+    let startTime = performance.now();
+
+    const particles = Array.from({ length: 42 }, (_, i) => ({
+      x: Math.random() * 1080,
+      y: Math.random() * 1920,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: (Math.random() - 0.5) * 1.4,
+      r: Math.random() * 4 + 2,
+      c: i % 3 === 0 ? '#FF8A3D' : '#3B82F6'
+    }));
+
+    function drawFernovaLogo(cx, cy, scale, alpha = 1) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Upper Nova Blue Wing
+      const g1 = ctx.createLinearGradient(-70, -80, 70, 40);
+      g1.addColorStop(0, '#0B1F44');
+      g1.addColorStop(0.55, '#3B82F6');
+      g1.addColorStop(1, '#60A5FA');
+      ctx.fillStyle = g1;
+      ctx.beginPath();
+      ctx.moveTo(-64, 42);
+      ctx.bezierCurveTo(-58, -4, -14, -48, 68, -70);
+      ctx.bezierCurveTo(50, -32, 20, -8, -26, 2);
+      ctx.bezierCurveTo(-38, 6, -50, 20, -64, 42);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lower Soft Orange Wing
+      const g2 = ctx.createLinearGradient(-68, 15, 34, 68);
+      g2.addColorStop(0, '#FF8A3D');
+      g2.addColorStop(1, '#FDBA74');
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.moveTo(-68, 68);
+      ctx.bezierCurveTo(-58, 32, -32, 12, 34, 0);
+      ctx.bezierCurveTo(18, 28, -8, 42, -44, 50);
+      ctx.bezierCurveTo(-54, 52, -62, 58, -68, 68);
+      ctx.closePath();
+      ctx.fill();
+
+      // Four-point Star
+      ctx.fillStyle = '#3B82F6';
+      ctx.beginPath();
+      ctx.moveTo(26, 32); ctx.lineTo(32, 48); ctx.lineTo(48, 54); ctx.lineTo(32, 60);
+      ctx.lineTo(26, 76); ctx.lineTo(20, 60); ctx.lineTo(4, 54); ctx.lineTo(20, 48);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFrame(elapsedMs) {
+      const t = (elapsedMs % DURATION) / 1000; // 0..12s
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1920);
+      bg.addColorStop(0, '#071226');
+      bg.addColorStop(1, '#0B1F44');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Subtle grid
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 1080; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
+      for (let y = 0; y < 1920; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+
+      // Particles
+      particles.forEach((p) => {
+        p.x = (p.x + p.vx + 1080) % 1080;
+        p.y = (p.y + p.vy + 1920) % 1920;
+        ctx.fillStyle = p.c;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      ctx.textAlign = 'center';
+
+      // Progress bar at bottom
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(120, 1780, 840, 10);
+      ctx.fillStyle = '#FF8A3D';
+      ctx.fillRect(120, 1780, 840 * (t / 12), 10);
+
+      if (t < 3) {
+        // Scene 1: Brand Intro
+        const p = Math.min(1, t / 0.7);
+        drawFernovaLogo(540, 680 - (1 - p) * 40, 3.2 * (0.85 + 0.15 * p), p);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 96px system-ui, sans-serif';
+        ctx.fillText('FERNOVA', 540, 1060);
+        ctx.fillStyle = '#FF8A3D';
+        ctx.font = 'bold 34px monospace';
+        ctx.fillText('IDEAS  •  CRAFT  •  EVOLVE', 540, 1140);
+        ctx.fillStyle = '#E5E7EB';
+        ctx.font = '34px system-ui, sans-serif';
+        ctx.fillText('Digital Templates & UI Modules', 540, 1230);
+      } else if (t < 6) {
+        // Scene 2: Web Templates
+        const local = t - 3;
+        drawFernovaLogo(540, 360, 1.5, 1);
+        ctx.fillStyle = '#3B82F6';
+        ctx.font = 'bold 32px monospace';
+        ctx.fillText('01 // READY-TO-USE WEBSITES', 540, 580);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 72px system-ui, sans-serif';
+        ctx.fillText('WEB TEMPLATES', 540, 690);
+        ctx.fillStyle = '#FF8A3D';
+        ctx.font = 'bold 54px system-ui, sans-serif';
+        ctx.fillText('Starting from Rp 99.000', 540, 790);
+
+        const cards = ['Wedding & Event Invite', 'UMKM Culinary + WA Order', 'Agency Company Profile'];
+        cards.forEach((label, idx) => {
+          const slide = Math.min(1, Math.max(0, (local - idx * 0.25) / 0.5));
+          const y = 920 + idx * 170 + (1 - slide) * 40;
+          ctx.globalAlpha = slide;
+          ctx.fillStyle = 'rgba(11, 31, 68, 0.9)';
+          ctx.strokeStyle = '#3B82F6';
+          ctx.lineWidth = 3;
+          ctx.fillRect(140, y, 800, 120);
+          ctx.strokeRect(140, y, 800, 120);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 36px system-ui, sans-serif';
+          ctx.fillText(label, 540, y + 72);
+        });
+        ctx.globalAlpha = 1;
+      } else if (t < 9) {
+        // Scene 3: Navigation & UI Modules
+        const local = t - 6;
+        drawFernovaLogo(540, 360, 1.5, 1);
+        ctx.fillStyle = '#FF8A3D';
+        ctx.font = 'bold 32px monospace';
+        ctx.fillText('02 // STRUCTURAL UI DESIGNS', 540, 580);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 68px system-ui, sans-serif';
+        ctx.fillText('UI & NAV MODULES', 540, 690);
+        ctx.fillStyle = '#3B82F6';
+        ctx.font = 'bold 54px system-ui, sans-serif';
+        ctx.fillText('Starting from Rp 25.000', 540, 790);
+
+        const mods = ['Floating Bottom Dock', 'Collapsible Admin Sidebar', 'Multi-Column Mega Menu', 'Command Palette (Ctrl+K)'];
+        mods.forEach((label, idx) => {
+          const slide = Math.min(1, Math.max(0, (local - idx * 0.2) / 0.45));
+          const y = 900 + idx * 145 + (1 - slide) * 35;
+          ctx.globalAlpha = slide;
+          ctx.fillStyle = 'rgba(31, 41, 55, 0.85)';
+          ctx.strokeStyle = '#FF8A3D';
+          ctx.lineWidth = 3;
+          ctx.fillRect(140, y, 800, 105);
+          ctx.strokeRect(140, y, 800, 105);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 34px system-ui, sans-serif';
+          ctx.fillText(label, 540, y + 64);
+        });
+        ctx.globalAlpha = 1;
+      } else {
+        // Scene 4: CTA
+        drawFernovaLogo(540, 620, 2.5, 1);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 64px system-ui, sans-serif';
+        ctx.fillText('TEST LIVE DEMO', 540, 930);
+        ctx.fillStyle = '#FF8A3D';
+        ctx.font = 'bold 46px system-ui, sans-serif';
+        ctx.fillText('Instant Download + License Key', 540, 1020);
+        ctx.fillStyle = '#3B82F6';
+        ctx.fillRect(140, 1140, 800, 120);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 38px monospace';
+        ctx.fillText('ferdinandleandro.my.id/fernova', 540, 1214);
+        ctx.fillStyle = '#E5E7EB';
+        ctx.font = 'bold 32px monospace';
+        ctx.fillText('VOUCHER: FERNOVA10 (10% OFF)', 540, 1340);
+      }
+    }
+
+    function loop(now) {
+      drawFrame(now - startTime);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      startTime = performance.now();
+    });
+
+    recordBtn.addEventListener('click', () => {
+      recordBtn.disabled = true;
+      downloadLink.style.display = 'none';
+      statusText.textContent = 'Recording 12s HD Video (1080x1920)... Please wait.';
+      startTime = performance.now();
+
+      const stream = canvas.captureStream(30);
+      const chunks = [];
+      const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        downloadLink.href = url;
+        downloadLink.style.display = 'inline-block';
+        downloadLink.click();
+        statusText.textContent = 'Done! Video fernova-intro-1080x1920.webm ready.';
+        recordBtn.disabled = false;
+      };
+      recorder.start();
+      setTimeout(() => recorder.stop(), DURATION);
+    });
+  </script>
+</body>
+</html>

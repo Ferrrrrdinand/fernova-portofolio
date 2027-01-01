@@ -1,12 +1,12 @@
 const PRODUCTS = [
-  { id: 'FN-TPL-02', title: 'Digital Wedding & Event Invitation + RSVP', price: 99000, version: 'v1.2' },
-  { id: 'FN-TPL-01', title: 'UMKM Culinary Storefront + WhatsApp Order', price: 129000, version: 'v1.0' },
-  { id: 'FN-TPL-03', title: 'Agency & Business Company Profile', price: 149000, version: 'v1.1' },
-  { id: 'FN-MOD-01', title: 'Nav Module: Floating Bottom Glass Dock', price: 25000, version: 'v1.0' },
-  { id: 'FN-MOD-02', title: 'Nav Module: Collapsible Admin Sidebar', price: 29000, version: 'v1.4' },
-  { id: 'FN-MOD-03', title: 'Nav Module: Multi-Column Mega Menu', price: 35000, version: 'v1.1' },
-  { id: 'FN-MOD-04', title: 'Nav Module: Command Palette (Ctrl+K)', price: 39000, version: 'v1.0' },
-  { id: 'FN-BND-01', title: 'FERNOVA Complete Starter Bundle (7-in-1)', price: 249000, version: 'v2026.1' }
+  { id: 'FN-TPL-02', title: 'Digital Wedding & Event Invitation + RSVP', price: 49000, version: 'v1.2' },
+  { id: 'FN-TPL-01', title: 'UMKM Culinary Storefront + WhatsApp Order', price: 69000, version: 'v1.0' },
+  { id: 'FN-TPL-03', title: 'Agency & Business Company Profile', price: 79000, version: 'v1.1' },
+  { id: 'FN-MOD-01', title: 'Nav Module: Floating Bottom Glass Dock', price: 15000, version: 'v1.0' },
+  { id: 'FN-MOD-02', title: 'Nav Module: Collapsible Admin Sidebar', price: 19000, version: 'v1.4' },
+  { id: 'FN-MOD-03', title: 'Nav Module: Multi-Column Mega Menu', price: 22000, version: 'v1.1' },
+  { id: 'FN-MOD-04', title: 'Nav Module: Command Palette (Ctrl+K)', price: 25000, version: 'v1.0' },
+  { id: 'FN-BND-01', title: 'FERNOVA Complete Starter Bundle (7-in-1)', price: 149000, version: 'v2026.1' }
 ];
 
 const VOUCHERS = {
