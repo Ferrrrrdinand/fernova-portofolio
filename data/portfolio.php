@@ -51,7 +51,7 @@ $goals = [
         'progress' => 55,
         'title' => 'LAUNCHING FERNOVA ECOSYSTEM',
         'desc' => 'Building and expanding the Fernova project as a central hub for digital creations, game UI, and cyber experiments.',
-        'link' => 'fernova/',
+        'link' => 'https://www.fernova.my.id/',
         'link_label' => '[ OPEN_FERNOVA -> ]',
     ],
     [

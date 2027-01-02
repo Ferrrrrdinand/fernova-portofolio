@@ -43,7 +43,7 @@ $activeTheme = isset($_GET['theme']) && in_array($_GET['theme'], $allowedThemes,
       <a href="#experience" class="nav-link">[03] EXPERIENCE</a>
       <a href="#achievements" class="nav-link">[04] ACHIEVEMENTS</a>
       <a href="#comms" class="nav-link">[05] COMMS</a>
-      <a href="fernova/" class="nav-link nav-fernova">[ FERNOVA ↗ ]</a>
+      <a href="https://www.fernova.my.id/" target="_blank" rel="noopener noreferrer" class="nav-link nav-fernova">[ FERNOVA ↗ ]</a>
     </nav>
 
     <div class="hud-topbar-right">

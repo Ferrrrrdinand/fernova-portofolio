@@ -41,7 +41,7 @@ require_once __DIR__ . '/includes/header.php';
 
               <div class="hero-actions">
                 <a href="#goals" class="cyber-btn primary"><span>[ VIEW_GOALS ]</span></a>
-                <a href="fernova/" class="cyber-btn secondary"><span>[ ENTER_FERNOVA -&gt; ]</span></a>
+                <a href="https://www.fernova.my.id/" target="_blank" rel="noopener noreferrer" class="cyber-btn secondary"><span>[ ENTER_FERNOVA -&gt; ]</span></a>
                 <a href="#comms" class="cyber-btn ghost"><span>[ SEND_COMMS ]</span></a>
               </div>
             </div>
@@ -74,7 +74,7 @@ require_once __DIR__ . '/includes/header.php';
           <span class="section-code">[02] // MISSION_GOALS</span>
           <h2>GOALS &amp; FERNOVA ROADMAP</h2>
         </div>
-        <a href="fernova/" class="cyber-btn secondary"><span>[ PORTAL: FERNOVA -&gt; ]</span></a>
+        <a href="https://www.fernova.my.id/" target="_blank" rel="noopener noreferrer" class="cyber-btn secondary"><span>[ PORTAL: FERNOVA -&gt; ]</span></a>
       </div>
 
       <div class="goals-grid">
@@ -98,7 +98,7 @@ require_once __DIR__ . '/includes/header.php';
               </div>
               <?php if (!empty($goal['link'])): ?>
                 <div class="goal-action">
-                  <a href="<?= htmlspecialchars($goal['link']) ?>" class="cyber-btn primary full-width">
+                  <a href="<?= htmlspecialchars($goal['link']) ?>" target="_blank" rel="noopener noreferrer" class="cyber-btn primary full-width">
                     <span><?= htmlspecialchars($goal['link_label'] ?? '[ OPEN_FERNOVA -> ]') ?></span>
                   </a>
                 </div>

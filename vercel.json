@@ -1,13 +1,14 @@
 {
   "version": 2,
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/fernova", "destination": "https://www.fernova.my.id/", "permanent": true },
+    { "source": "/fernova/:path*", "destination": "https://www.fernova.my.id/:path*", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/comms.php", "destination": "/api/v_comms" },
-    { "source": "/fernova/api/store_api.php", "destination": "/api/v_store_api" },
-    { "source": "/fernova/download.php", "destination": "/api/v_download" },
     { "source": "/index.php", "destination": "/" },
     { "source": "/experience/index.php", "destination": "/experience/" },
-    { "source": "/achievements/index.php", "destination": "/achievements/" },
-    { "source": "/fernova/index.php", "destination": "/fernova/" }
+    { "source": "/achievements/index.php", "destination": "/achievements/" }
   ]
 }
